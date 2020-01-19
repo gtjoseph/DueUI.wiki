@@ -1,4 +1,4 @@
-# Welcome to DueUI
+# Welcome to DueUI 3.0
 
 This is a lightweight user interface for the Duet family of 3D printing
 electronics.  For more information on the Duet products, visit
@@ -18,13 +18,13 @@ user interface that could run on any modern browser:  The DueUI.
 
 ### Sample Screens:
 
-[[img/Screenshot_Main.png]]
-
 [[img/Screenshot_Print.png]]
 
 [[img/Screenshot_Movement.png]]
 
 [[img/Screenshot_Heightmap.png]]
+
+[[img/Screenshot_Control.png]]
 
 #### Everything on the screens above is user-customizable:
 
@@ -34,8 +34,7 @@ user interface that could run on any modern browser:  The DueUI.
 * **Placement**
 * **Number of panels**
 
-In fact, with no customization, all you'll get is a single
-blank screen. :)
+In fact, with no customization, all you'll get is a settings panel. :)
 
 Here's a screen that was created by user 'thwe' on the
 Duet Forums.  
@@ -46,23 +45,30 @@ solely using the config file.
 
 ### Installation
 
-* If your display device is connected to the Internet, you don't have to install
-any software at all.  Just go to the http://dueui.org/ website!
-[DueUI Online](http://dueui.org/) hosts the DueUI software only.
-Your settings are always stored locally in your browser and
-all communication with your printer travels directly between your browser
+* Don't install it.  Run it from the web.
+
+	If your display device is connected to the Internet, you don't have to install
+any software at all.  Just go to the [DueUI Online](http://dueui.org/v3) website!.
+http://dueui.org/v3 hosts the DueUI 3.0 software only. 
+Your settings are always stored locally in your browser and your
+config file is located on your Duet or SBC.  All communication with
+your printer travels directly between your browser
 and your printer.  No data is EVER sent to [DueUI Online](http://dueui.org/).
 
-* Install DueUI on your Duet2 or Duet3 in standalone mode:
-	*  Download the latest DueUI zip file from https://github.com/gtjoseph/DueUI/releases
-	   Use the file named: DueUI-x.x.x.zip.
-	*  Upload the zip file to your Duet using Duet Web Control (DWC), Settings, Upload Files.
+* Install DueUI on your Duet2, Maestro or Duet3 in standalone mode:
+	*  Download the latest DueUI Standalone zip file from https://github.com/gtjoseph/DueUI/releases
+	   Use the file named: DueUI-Standalone-x.x.x.zip.
+	*  Upload the zip file to your Duet using Duet Web Control (DWC) / File Management/ System / Upload Files.
 	*  Point your browser at http://<your_duet>/dueui.html
 
 * Install DueUI on the SBC running the Duet Software Framework:
+	*  Log into an SSH session on the SBC.
 	*  Download the latest DueUI zip file for the DSF from https://github.com/gtjoseph/DueUI/releases
-	   Use the file named DueUI-x.x.x-DSF.zip.
-	*  Upload the zip file to your SBC using Duet Web Control (DWC), Settings, Upload Files.
+
+     `wget https://github.com/gtjoseph/DueUI/releases/DueUI-DSF-x.x.x.zip`
+     
+	*  Navigate to /opt/dsf/sd/www/
+	*  Unzip the downloaded file. 
 	*  Point your browser at http://<your_sbc>/dueui
 
 * Install DueUI in the webserver enviuronment of your choice:

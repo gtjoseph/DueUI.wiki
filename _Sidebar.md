@@ -1,8 +1,15 @@
 ### Table of Contents
 
+### [[What's New|Whats New]]
+
 ### [[Upgrade Notes!|Upgrade]]
 
 ### [[Home]]
+### Printer State
+* [[Overview|Printer State]]
+* [[Duet3 / DSF|State Duet3-DSF]]
+* [[Duet2 / No DSF|State Duet2-NoDSF]]
+
 ### Configuration 
 * [[Overview|Configuration]]
 
@@ -18,10 +25,12 @@
 * [[File Grid]]
 * [[Macro Grid]]
 * [[File List]]
+* [[File Select]]
 
 #### Basic Widgets
 * [[Button]]
 * [[HTML]]
+* [[Image or Stream]]
 * [[Input]]
 * [[Label]]
 * [[Progress]]
@@ -36,8 +45,4 @@
 * [[Jog]]
 * [[Position]]
 * [[Status]]
-
-### Printer State
-* [[Overview|Printer State]]
-* [[Duet3 / DSF|Duet3-DSF-2019-10-20]]
-* [[Duet2 / No DSF|Duet2-NoDSF-2019-10-20]]
+* [[File Dropdown]]

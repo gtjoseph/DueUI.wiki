@@ -1,8 +1,9 @@
 This is a sample state object from a Duet3 / DuetSoftwareFramework
-installation as of 2019-10-20.
+installation as of 2020-01-19.
 
-```json
-   "state" : {
+```
+{
+   "result" : {
       "channels" : {
          "autoPause" : {
             "compatibility" : 1,
@@ -105,29 +106,37 @@ installation as of 2019-10-20.
             "volumetricExtrusion" : false
          }
       },
+      "directories" : {
+         "filaments" : "0:/filaments",
+         "gCodes" : "0:/gcodes",
+         "macros" : "0:/macros",
+         "menu" : "0:/menu",
+         "system" : "0:/sys",
+         "www" : "0:/www"
+      },
       "electronics" : {
          "expansionBoards" : [],
          "firmware" : {
-            "date" : "2019-10-13b2",
-            "name" : "RepRapFirmware for Duet 3 v0.6",
-            "version" : "3.0beta11"
+            "date" : "2020-01-17b3",
+            "name" : "RepRapFirmware for Duet 3 MB6HC v0.6 or 1.0",
+            "version" : "3.01-beta1+1"
          },
          "mcuTemp" : {
-            "current" : 34.8,
-            "max" : 39,
-            "min" : 27.5
+            "current" : 35.7,
+            "max" : 35.9,
+            "min" : 33.1
          },
-         "name" : "Duet 3 version v0.6",
+         "name" : "Duet 3 MB6HC",
          "processorID" : null,
          "revision" : "0.6",
          "shortName" : "MB6HC",
          "type" : "duet3",
          "vIn" : {
-            "current" : 23.8,
-            "max" : 24.5,
-            "min" : 0.1
+            "current" : 25.3,
+            "max" : 25.5,
+            "min" : 25.2
          },
-         "version" : "1.1.0.4"
+         "version" : "1.2.3.1"
       },
       "fans" : [
          {
@@ -176,7 +185,23 @@ installation as of 2019-10-20.
                "heaters" : [],
                "temperature" : null
             },
-            "value" : 1
+            "value" : 0
+         },
+         {
+            "blip" : 0.1,
+            "frequency" : null,
+            "inverted" : false,
+            "max" : 1,
+            "min" : 0,
+            "name" : "Front LED",
+            "pin" : null,
+            "rpm" : null,
+            "thermostatic" : {
+               "control" : false,
+               "heaters" : [],
+               "temperature" : null
+            },
+            "value" : 0
          }
       ],
       "heat" : {
@@ -199,25 +224,25 @@ installation as of 2019-10-20.
          "coldRetractTemperature" : 90,
          "extra" : [
             {
-               "current" : 19.6,
+               "current" : 22.6,
                "name" : "*Bed",
                "sensor" : null,
                "state" : null
             },
             {
-               "current" : 18.9,
+               "current" : 22.4,
                "name" : "*HotEnd",
                "sensor" : null,
                "state" : null
             },
             {
-               "current" : 19.2,
+               "current" : 22.4,
                "name" : "*Bed Check",
                "sensor" : null,
                "state" : null
             },
             {
-               "current" : 18.3,
+               "current" : 21.8,
                "name" : "*Ambient",
                "sensor" : null,
                "state" : null
@@ -225,7 +250,7 @@ installation as of 2019-10-20.
          ],
          "heaters" : [
             {
-               "current" : 19.6,
+               "current" : 22.6,
                "max" : 290,
                "model" : {
                   "customPID" : false,
@@ -244,7 +269,7 @@ installation as of 2019-10-20.
                "state" : 0
             },
             {
-               "current" : 18.9,
+               "current" : 22.4,
                "max" : 290,
                "model" : {
                   "customPID" : false,
@@ -264,6 +289,14 @@ installation as of 2019-10-20.
             }
          ]
       },
+      "httpEndpoints" : [
+         {
+            "endpointType" : "GET",
+            "namespace" : "custom-http-endpoint",
+            "path" : "demo",
+            "unixSocket" : "/var/run/dsf/custom-http-endpoint/demo-GET.sock"
+         }
+      ],
       "job" : {
          "duration" : null,
          "extrudedRaw" : [],
@@ -312,7 +345,7 @@ installation as of 2019-10-20.
                ],
                "homed" : true,
                "letter" : "X",
-               "machinePosition" : 0,
+               "machinePosition" : 250,
                "max" : 460,
                "maxEndstop" : 0,
                "maxProbed" : false,
@@ -327,7 +360,7 @@ installation as of 2019-10-20.
                ],
                "homed" : true,
                "letter" : "Y",
-               "machinePosition" : 0,
+               "machinePosition" : 100,
                "max" : 450,
                "maxEndstop" : 1,
                "maxProbed" : false,
@@ -353,7 +386,7 @@ installation as of 2019-10-20.
             }
          ],
          "babystepZ" : 0,
-         "compensation" : "None",
+         "compensation" : "Mesh",
          "currentMove" : {
             "requestedSpeed" : 0,
             "topSpeed" : 0
@@ -363,29 +396,29 @@ installation as of 2019-10-20.
             {
                "acceleration" : 3600,
                "current" : 1750,
-               "maxSpeed" : 200,
+               "maxSpeed" : 266.67,
                "microstepping" : {
                   "interpolated" : true,
                   "value" : 16
                },
                "minSpeed" : 10,
-               "position" : 0
+               "position" : 250
             },
             {
                "acceleration" : 3600,
                "current" : 1750,
-               "maxSpeed" : 200,
+               "maxSpeed" : 266.67,
                "microstepping" : {
                   "interpolated" : true,
                   "value" : 16
                },
                "minSpeed" : 10,
-               "position" : 0
+               "position" : 100
             },
             {
-               "acceleration" : 125,
+               "acceleration" : 150,
                "current" : 1750,
-               "maxSpeed" : 40,
+               "maxSpeed" : 20,
                "microstepping" : {
                   "interpolated" : true,
                   "value" : 16
@@ -460,6 +493,116 @@ installation as of 2019-10-20.
                "position" : null
             },
             {
+               "acceleration" : 500,
+               "current" : 0,
+               "maxSpeed" : 100,
+               "microstepping" : {
+                  "interpolated" : true,
+                  "value" : 16
+               },
+               "minSpeed" : 15,
+               "position" : null
+            },
+            {
+               "acceleration" : 250,
+               "current" : 0,
+               "maxSpeed" : 20,
+               "microstepping" : {
+                  "interpolated" : true,
+                  "value" : 16
+               },
+               "minSpeed" : 2,
+               "position" : null
+            },
+            {
+               "acceleration" : 250,
+               "current" : 0,
+               "maxSpeed" : 20,
+               "microstepping" : {
+                  "interpolated" : true,
+                  "value" : 16
+               },
+               "minSpeed" : 2,
+               "position" : null
+            },
+            {
+               "acceleration" : 250,
+               "current" : 0,
+               "maxSpeed" : 20,
+               "microstepping" : {
+                  "interpolated" : true,
+                  "value" : 16
+               },
+               "minSpeed" : 2,
+               "position" : null
+            },
+            {
+               "acceleration" : 250,
+               "current" : 0,
+               "maxSpeed" : 20,
+               "microstepping" : {
+                  "interpolated" : true,
+                  "value" : 16
+               },
+               "minSpeed" : 2,
+               "position" : null
+            },
+            {
+               "acceleration" : 250,
+               "current" : 0,
+               "maxSpeed" : 20,
+               "microstepping" : {
+                  "interpolated" : true,
+                  "value" : 16
+               },
+               "minSpeed" : 2,
+               "position" : null
+            },
+            {
+               "acceleration" : 250,
+               "current" : 0,
+               "maxSpeed" : 20,
+               "microstepping" : {
+                  "interpolated" : true,
+                  "value" : 16
+               },
+               "minSpeed" : 2,
+               "position" : null
+            },
+            {
+               "acceleration" : 250,
+               "current" : 0,
+               "maxSpeed" : 20,
+               "microstepping" : {
+                  "interpolated" : true,
+                  "value" : 16
+               },
+               "minSpeed" : 2,
+               "position" : null
+            },
+            {
+               "acceleration" : 250,
+               "current" : 0,
+               "maxSpeed" : 20,
+               "microstepping" : {
+                  "interpolated" : true,
+                  "value" : 16
+               },
+               "minSpeed" : 2,
+               "position" : null
+            },
+            {
+               "acceleration" : 250,
+               "current" : 0,
+               "maxSpeed" : 20,
+               "microstepping" : {
+                  "interpolated" : true,
+                  "value" : 16
+               },
+               "minSpeed" : 2,
+               "position" : null
+            },
+            {
                "acceleration" : 6000,
                "current" : 1500,
                "maxSpeed" : 100,
@@ -468,171 +611,6 @@ installation as of 2019-10-20.
                   "value" : 16
                },
                "minSpeed" : 10,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
                "position" : null
             }
          ],
@@ -687,15 +665,26 @@ installation as of 2019-10-20.
             ],
             "type" : "unknown"
          },
+         "heightmapFile" : null,
          "idle" : {
             "factor" : 0.5,
             "timeout" : 5
+         },
+         "probeGrid" : {
+            "radius" : 0,
+            "spacing" : 0,
+            "xMax" : 0,
+            "xMin" : 0,
+            "xSpacing" : 0,
+            "yMax" : 0,
+            "yMin" : 0,
+            "ySpacing" : 0
          },
          "speedFactor" : 1,
          "workplaceCoordinates" : []
       },
       "network" : {
-         "hostname" : "duet3j",
+         "hostname" : "duet",
          "interfaces" : [
             {
                "activeProtocols" : [],
@@ -720,36 +709,6 @@ installation as of 2019-10-20.
       },
       "sensors" : {
          "endstops" : [
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : true,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
             {
                "action" : 0,
                "probe" : null,
@@ -886,12 +845,12 @@ installation as of 2019-10-20.
                "recoveryTime" : 0,
                "secondaryValues" : [],
                "speed" : 2,
-               "threshold" : 500,
+               "threshold" : 560,
                "tolerance" : 0.03,
                "travelSpeed" : 100,
                "triggerHeight" : 0,
-               "type" : 5,
-               "value" : 0
+               "type" : 1,
+               "value" : 544
             }
          ]
       },
@@ -911,7 +870,7 @@ installation as of 2019-10-20.
       "storages" : [
          {
             "capacity" : 256055967744,
-            "free" : 224086560768,
+            "free" : 220967571456,
             "mounted" : true,
             "openFiles" : null,
             "path" : "/",
@@ -919,7 +878,7 @@ installation as of 2019-10-20.
          },
          {
             "capacity" : 955097088,
-            "free" : 537100288,
+            "free" : 410333184,
             "mounted" : true,
             "openFiles" : null,
             "path" : "/mnt/mmcblk0p1",
@@ -927,7 +886,7 @@ installation as of 2019-10-20.
          },
          {
             "capacity" : 955097088,
-            "free" : 537100288,
+            "free" : 410333184,
             "mounted" : true,
             "openFiles" : null,
             "path" : "/boot",
@@ -966,6 +925,10 @@ installation as of 2019-10-20.
             ]
          }
       ],
+      "userSessions" : [],
       "userVariables" : []
-   }
+   },
+   "success" : true
+}
+
 ```

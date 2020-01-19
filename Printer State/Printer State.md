@@ -13,9 +13,9 @@ Each sample is expressed in JSON format.  If you're not familiar with JSON,
 [w3schools](https://w3schools.com) has a good intro at
 [What Is JSON](https://www.w3schools.com/whatis/whatis_json.asp).
 
-[[Duet3 / DSF|Duet3-DSF-2019-10-20]]
+[[Duet3 / DSF|State Duet3-DSF]]
 
-[[Duet2 / No DSF|Duet2-NoDSF-2019-10-20]]
+[[Duet2 / No DSF|State Duet2-NoDSF]]
 
 To get a live copy of your own...
 * Standalone: http://<your_duet>/rr_status?type=1

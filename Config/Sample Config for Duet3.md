@@ -1,5 +1,34 @@
 ```javascript
+/*
+ * This configuration file is a sample for use with a Duet3 and
+ * the Duet Software Framework.
+ * 
+ * The only difference between this config and one for a Duet2,
+ * Maestro or Duet3 in standalone mode are the references to
+ * ${state...}.  See the Wiki for more info on Printer State.
+ * 
+ * There are also some M140 and T command parameters that I have
+ * in my RRF which @dc42 has yet to accept.  They're noted below.
+ * Just change them to the commands you like. 
+ */
+
 class DueUIConfig {
+
+	calculateLayers(state) {
+		let rtn = "";
+		if (state.state.status == 'idle' || state.job.file.height == 0) {
+			rtn += "0/";
+		} else {
+			rtn += ((state.move.axes[2].machinePosition / state.job.file.height) * state.job.file.numLayers).toFixed(0) + "/";
+		}
+
+		if (state.job.file.numLayers != null) {
+			rtn += state.job.file.numLayers;
+		} else {
+			rtn += "0";
+		}
+		return rtn;
+	}
 
 	heater_states = [
 		{"state": 0, "classes": "btn-secondary"},
@@ -8,7 +37,7 @@ class DueUIConfig {
 		{"state": 3, "classes": "btn-danger"},
 		{"state": 4, "classes": "btn-info"}
 	];
-	
+
 	axes_position = {
 		"type": "position",
 		"style": {
@@ -43,7 +72,7 @@ class DueUIConfig {
 			},
 		]
 	};
-	
+
 	dueui_content = {
 		"id": "dueui",
 		"type": "tabbed_panel",
@@ -135,329 +164,159 @@ class DueUIConfig {
 		},
 		"element_configs": [
 			{
-
-				"id": "dueui_panel_main",
-				"type": "tab_panel",
-				"menubar_label": "Main",
-				"element_configs": [
-					{
-						"id": "heater_labels",
-						"type": "heater_labels",
-						"position": {
-							"my": "left top",
-							"at": "left top",
-							"of": "#dueui_panel_main"
-						},
-						"style": {
-							"width": "110px"
-						},
-						"button_defaults": {
-							"classes": "btn btn-secondary",
-							"style": {
-								"width": "100%",
-								"height": "2.5em"
-							}
-						}
-					},
-					{
-						"id": "bed_heater",
-						"type": "heater",
-						"label": "Bed",
-						"position": {
-							"my": "left top",
-							"at": "right+5 top",
-							"of": "#heater_labels"
-						},
-						"element_defaults": {
-							"style": {
-								"height": "2.5em"
-							}
-						},
-						"tolerance": {
-							"tolerances": [
-								{"limit": 2, "classes": "btn-success"},
-								{"limit": 5, "classes": "btn-warning"},
-								{"limit": 999, "classes": "btn-danger"}
-							]
-						},
-						"state": {
-							"states": this.heater_states,
-							"field": "${state.heat.heaters[0].state}"
-						},
-						"actions_chooser": [
-							{"type": "gcode", "gcode": "M140 P0 Q0", "label": "Off"},
-							{"type": "gcode", "gcode": "M140 P0 Q1", "label": "Standby"},
-							{"type": "gcode", "gcode": "M140 P0 Q2", "label": "On"},
-							{"type": "gcode", "gcode": "M562 P0", "label": "Reset"},
-							{"type": "gcode", "gcode": "M303 H0 S${state.heat.beds[0].active[0]}", "label": "Tune"},
-						],
-						"temp_fields": {
-							"current": "${state.heat.heaters[0].current.toFixed(1)}",
-							"active": "${state.heat.beds[0].active[0]}",
-							"standby": "${state.heat.beds[0].standby[0]}",
-						},
-						"set_temp_commands": {
-							"active": "M140 P0 S${value} Q-1",
-							"standby": "M140 P0 R${value} Q-1",
-						}
-					},
-					{
-						"id": "extr1_heater",
-						"type": "heater",
-						"label": "Extr 1",
-						"position": {
-							"my": "left top",
-							"at": "right+10 top",
-							"of": "#bed_heater"
-						},
-						"style": { "width": "110px" },
-						"button_defaults": {
-							"style": {
-								"height": "2.5em"
-							}
-						},
-						"tolerance": {
-							"tolerances": [
-								{"limit": 2, "classes": "btn-success"},
-								{"limit": 5, "classes": "btn-warning"},
-								{"limit": 999, "classes": "btn-danger"}
-							]
-						},
-						"state": {
-							"states": this.heater_states,
-							"field": "${state.heat.heaters[1].state}"
-						},
-						"actions_chooser": [
-							{"type": "gcode", "gcode": "T0 H0 Q0", "label": "Off"},
-							{"type": "gcode", "gcode": "T0 H0 Q1", "label": "Standby"},
-							{"type": "gcode", "gcode": "T0 H0 Q2", "label": "On"},
-							{"type": "gcode", "gcode": "M562 P1", "label": "Reset"},
-							{"type": "gcode", "gcode": "M303 H1 S${state.tools[0].active[0]}", "label": "Tune"},
-						],
-						"temp_fields": {
-							"current": "${state.heat.heaters[1].current.toFixed(1)}",
-							"active": "${state.tools[0].active[0]}",
-							"standby": "${state.tools[0].standby[0]}",
-						},
-						"set_temp_commands": {
-							"active": "G10 P0 S${value}",
-							"standby": "G10 P0 R${value}"
-						}
-					},
-					{
-						"id": "main_macros",
-						"type": "macro_grid",
-						"position": {
-							"my": "left top",
-							"at": "right+25 top",
-							"of": "#extr1_heater"
-						},
-						"button_defaults": {
-							"style": { "width": "12ch", "height": "2.5em", "margin": "2px" }
-						},
-						"rows": 4,
-						"cols": 3,
-						"direction": "row",
-						"autofill_macros": true,
-						"directory": "/macros",
-						"sort_autofill": "file",
-						"strip_directory": true,
-						"strip_prefix": true,
-						"strip_suffix": true
-					},
-					{
-						"id": "fan_0_label",
-						"type": "label",
-						"initial_value": "<b>Fan 0<br>---%</b>",
-						"value": "<b>Fan 0<br>${state.fans[0].value * 100}%</b>",
-						"position": {
-							"my": "left top",
-							"at": "right+150 top+10",
-							"of": "#main_macros"
-						}
-					},
-					{
-						"id": "fan_0",
-						"type": "slider",
-						"style": {
-							"width": "3ch",
-							"height": "30ch"
-
-						},
-						"position": {
-							"my": "center top",
-							"at": "center bottom+10",
-							"of": "#fan_0_label"
-						},
-						"min": 0,
-						"max": 100,
-						"step": 5,
-						"orientation": "vertical",
-						"value": "${state.fans[0].value * 100}",
-						"actions": {"type": "gcode", "gcode": "M106 P0 S${value / 100.0}"}
-					},
-					{
-						"id": "fan_1_label",
-						"type": "label",
-						"initial_value": "<b>Fan 1<br>---%</b>",
-						"value": "<b>Fan 1<br>${state.fans[1].value * 100}%</b>",
-						"position": {
-							"my": "left top",
-							"at": "right+10 top",
-							"of": "#fan_0_label"
-						}
-					},
-					{
-						"id": "fan_1",
-						"type": "slider",
-						"style": {
-							"height": "30ch"
-						},
-						"position": {
-							"my": "center top",
-							"at": "center bottom+10",
-							"of": "#fan_1_label"
-						},
-						"min": 0, "max": 100, "step": 5, "orientation": "vertical",
-						"value": "${state.fans[1].value * 100}",
-						"actions": {"type": "gcode", "gcode": "M106 P1 S${value / 100.0}"}
-					},
-					{
-						"id": "homeall",
-						"type": "button",
-						"value": "Home All",
-						"style": {"width": "130px", "height": "2.5em"},
-						"position": {
-							"my": "left top",
-							"at": "left bottom+10",
-							"of": "#heater_labels"
-						},
-						"actions": {"type": "gcode", "gcode": "G28"}
-					},
-					extendObject(this.axes_position, {
-						"id": "main_position",
-						"position": {
-							"my": "left top",
-							"at": "left bottom",
-							"of": "#homeall"
-						},
-					}),
-					{
-						"id": "probe",
-						"type": "button",
-						"read_only": true,
-						"value": "Probe: ${state.sensors.probes[0].value}",
-						"initial_value": "Probe: ?",
-						"tolerance": {
-							"tolerances": [
-								{"limit": 400, "classes": "btn-success"},
-								{"limit": 500, "classes": "btn-warning"},
-								{"limit": 999, "classes": "btn-danger"}
-							],
-							"field": "${state.sensors.probes[0].value}"
-						},
-						"style": {"width": "130px", "height": "2.5em"},
-						"position": {
-							"my": "left top",
-							"at": "left bottom+5",
-							"of": "#main_position"
-						}
-					}
-				]
-			},
-			{
-				"id": "dueui_panel_files",
+				"id": "dueui_panel_print",
 				"type": "tab_panel",
 				"menubar_label": "Print",
 				"element_configs": [
 					{
-						"id": "files_refresh",
-						"type": "button",
-						"value": "Refresh",
+						"id": "files_panel",
+						"type": "panel",
 						"style": {
-							"width": "20ch",
-							"height": "2.5em"
+							"width": "640px",
+							"height": "580px",
+							"max-height": "calc(100% - 2.5em)",
+							"border": "2px solid red"
 						},
 						"position": {
 							"my": "left top",
-							"at": "left top",
-							"of": "#dueui_panel_files"
+							"at": "left+5 top+25",
+							"of": "#dueui_panel_print"
 						},
-						"actions": {"type": "event", "event": DUEUI.EVENTS.REFRESH, "target": "#panel_files"}
-					},
-					{
-						"id": "clear_files_print",
-						"type": "button",
-						"value": "Clear selection",
-						"style": {
-							"width": "20ch",
-							"height": "2.5em"
-						},
-						"classes": "btn-primary",
-						"position": {
-							"my": "left top",
-							"at": "right+20 top",
-							"of": "#files_refresh"
-						},
-						"actions": {"type": "event", "event": DUEUI.EVENTS.CLEAR, "target": "#panel_files"}
-					},
-					{
-						"id": "files_print",
-						"type": "button",
-						"value": "Print Selected File",
-						"style": {
-							"height": "2.5em"
-						},
-						"classes": "btn-primary",
-						"position": {
-							"my": "left top",
-							"at": "right+20 top",
-							"of": "#clear_files_print"
-						},
-						"actions_chooser":
-						[
-							{"type": "event", "event": DUEUI.EVENTS.PRINT, "target": "#panel_files",
-								"label": "Tap to confirm"
-							}
-						]
-					},
-					{
-						"id": "panel_files",
-						"type": "file_list",
-						"position": {
-							"my": "left top",
-							"at": "left bottom",
-							"of": "#files_refresh"
-						},
-						"button_defaults": {
-							"style": {
-								"height": "3em",
+						"element_configs": [
+							{
+								"id": "selectafile",
+								"type": "file_select",
+								"directory": "/gcodes/",
+								"action_type": "print",
+								"strip_prefix": true,
+								"strip_suffix": true,
+								"show_refresh_button": true,
+								"show_action_button": true,
+								"sort": "label",
+								"style": {
+									"width": "30ch",
+									"height": "2em",
+									"font-size": "20px"
+								},
+								"position": {
+									"my": "left top",
+									"at": "left+10 top+10",
+									"of": "#files_panel"
+								},
 							},
-							"selected_classes": "btn-success",
-							"unselected_classes": "btn-primary"
-						},
-						"style": {
-							"position": "relative",
-							"overflow": "scroll",
-							"width": "50%",
-							"max-height": "calc(100% - 2.5em)"
-						},
-						"direction": "column",
-						"directory": "/gcodes",
-						"tap_action": "select",
-						"print_button": {
-							"id": "#files_print",
-							"selected_label": "Print ${value}?",
-							"unselected_label": "Select file to print",
-							"selected_classes": "btn-warning",
-							"unselected_classes": "btn-primary disabled"
-						},
-						"confirm_message": "Print ${value}?",
-						"autofill_files": true,
-						"sort_autofill": "file",
-						"strip_directory": true,
-						"strip_prefix": true,
-						"strip_suffix": true
+							{
+								"id": "bed_label",
+								"type": "label",
+								"value": "Bed: ",
+								"style": {
+									"width": "5ch",
+									"height": "2em",
+									"vertical-align": "middle",
+									"text-align": "right",
+								},
+								"position": {
+									"my": "left top",
+									"at": "left bottom+10",
+									"of": "#selectafile"
+								},
+							},							
+							{
+								"id": "bed_button",
+								"type": "button",
+								"value": "${state.heat.heaters[0].current.toFixed(1)}",
+								"style": {
+									"width": "10ch",
+									"height": "2em"
+								},
+								"position": {
+									"my": "left center",
+									"at": "right+10 center",
+									"of": "#bed_label"
+								},
+								"tolerance": {
+									"tolerances": [
+										{"limit": 2, "classes": "btn-success"},
+										{"limit": 5, "classes": "btn-warning"},
+										{"limit": 999, "classes": "btn-danger"}
+									]
+								},
+								/*
+								 * The M140 "Q" parameter isn't part of the official RRF yet.
+								 * Substitude the appropriate official commands.
+								 */
+								"actions_chooser": [
+									{"type": "gcode", "gcode": "M140 P0 Q0", "label": "Off"},
+									{"type": "gcode", "gcode": "M140 P0 Q1", "label": "Standby"},
+									{"type": "gcode", "gcode": "M140 P0 Q2", "label": "On"},
+									{"type": "gcode", "gcode": "M562 P0", "label": "Reset"},
+									{"type": "gcode", "gcode": "M303 H0 S${state.heat.beds[0].active[0]}", "label": "Tune"},
+								],
+							},
+							{
+								"id": "extr1_label",
+								"type": "label",
+								"value": "Extruder: ",
+								"style": {
+									"width": "10ch",
+									"height": "2em",
+									"vertical-align": "middle",
+									"text-align": "right",
+								},
+								"position": {
+									"my": "left center",
+									"at": "right+20 center",
+									"of": "#bed_button"
+								},
+							},							
+							{
+								"id": "extr1_button",
+								"type": "button",
+								"value": "${state.heat.heaters[1].current.toFixed(1)}",
+								"style": {
+									"width": "10ch",
+									"height": "2em"
+								},
+								"position": {
+									"my": "left center",
+									"at": "right+10 center",
+									"of": "#extr1_label"
+								},
+								"tolerance": {
+									"tolerances": [
+										{"limit": 2, "classes": "btn-success"},
+										{"limit": 5, "classes": "btn-warning"},
+										{"limit": 999, "classes": "btn-danger"}
+									]
+								},
+								/*
+								 * The T "H" and "Q" parameters aren't part of the official RRF yet.
+								 * Substitude the appropriate official commands.
+								 */
+								"actions_chooser": [
+									{"type": "gcode", "gcode": "T0 H0 Q0", "label": "Off"},
+									{"type": "gcode", "gcode": "T0 H0 Q1", "label": "Standby"},
+									{"type": "gcode", "gcode": "T0 H0 Q2", "label": "On"},
+									{"type": "gcode", "gcode": "M562 P1", "label": "Reset"},
+									{"type": "gcode", "gcode": "M303 H1 S${state.tools[0].active[0]}", "label": "Tune"},
+								],
+							},
+							{
+								"id": "video_html",
+								"type": "image",
+								"src": "http://duet3j:8080/stream",
+								"style": {
+									"width": "600px",
+									"height": "450px",
+									"border": "2px solid red",
+								},
+								"position": {
+									"my": "left top",
+									"at": "left bottom+10",
+									"of": "#bed_label"
+								},
+							},
+							
+						]
 					},
 					{
 						"id": "print_current_position_panel",
@@ -470,7 +329,7 @@ class DueUIConfig {
 						"position": {
 							"my": "left top",
 							"at": "right+25 top",
-							"of": "#panel_files"
+							"of": "#files_panel"
 						},
 						"element_configs": [
 							{
@@ -539,7 +398,10 @@ class DueUIConfig {
 							{
 								"id": "print_current_file",
 								"type": "label",
-								"value": "Current File: ${state.job.file.fileName || 'Not printing'}",
+								"style": {
+									"height": "3ch",
+								},
+								"value": "Current/Last File:  ${state.job.file.fileName ? state.job.file.fileName.basename() : 'Not printing'}",
 								"position": {
 									"my": "left top",
 									"at": "left+10 top+10",
@@ -575,7 +437,7 @@ class DueUIConfig {
 							{
 								"id": "elapsed_label",
 								"type": "label",
-								"value": "Elapsed Time:",
+								"value": "Time:",
 								"position": {
 									"my": "left top",
 									"at": "left bottom+20",
@@ -586,8 +448,12 @@ class DueUIConfig {
 								"id": "elapsed",
 								"type": "button",
 								"read_only": true,
-								"classes": "-btn-primary btn-outline-primary",
-								"value": "${DueUI.formatElapsed(state.job.file.printTime)}",
+								"classes": "btn-primary",
+								"style": {
+									"padding": "0px",
+									"width": "17ch"
+								},
+								"value": "${DueUI.formatElapsed(state.job.duration)} / ${DueUI.formatElapsed(state.job.file.printTime)}",
 								"initial_value": "0:00:00",
 								"position": {
 									"my": "left top",
@@ -598,7 +464,7 @@ class DueUIConfig {
 							{
 								"id": "times_label",
 								"type": "label",
-								"value": "Time Left By File:<br><br>By Filament:<br><br>By Layer:",
+								"value": "Time Left By File:<br><br>By Filament:<br><br>Layers:",
 								"style": {
 									"text-align": "right"
 								},
@@ -611,9 +477,13 @@ class DueUIConfig {
 							{
 								"id": "byfile",
 								"type": "button",
-								"classes": "-btn-primary btn-outline-primary",
+								"classes": "btn-primary",
+								"style": {
+									"text-align": "right",
+									"width": "10ch"
+								},
 								"read_only": true,
-								"value": "${DueUI.formatElapsed(state.job.timesLeft.file)}",
+								"value": "${(state.job.duration != null && state.job.file.printTime > 0) ? DueUI.formatElapsed(state.job.file.printTime - ((state.job.duration / state.job.file.printTime) * state.job.file.printTime)) : \"0:00:00\"}",
 								"initial_value": "0:00:00",
 								"position": {
 									"my": "left top",
@@ -624,7 +494,11 @@ class DueUIConfig {
 							{
 								"id": "byfilament",
 								"type": "button",
-								"classes": "-btn-primary btn-outline-primary",
+								"classes": "btn-primary",
+								"style": {
+									"text-align": "right",
+									"width": "10ch"
+								},
 								"read_only": true,
 								"value": "${DueUI.formatElapsed(state.job.timesLeft.filament)}",
 								"initial_value": "0:00:00",
@@ -637,10 +511,13 @@ class DueUIConfig {
 							{
 								"id": "bylayer",
 								"type": "button",
-								"classes": "-btn-primary btn-outline-primary",
+								"classes": "btn-primary",
+								"style": {
+									"text-align": "right",
+									"width": "10ch"
+								},
 								"read_only": true,
-								"value": "${DueUI.formatElapsed(state.job.timesLeft.layer)}",
-								"initial_value": "0:00:00",
+								"value": "${DueUIConfig.calculateLayers(state)}",
 								"position": {
 									"my": "left top",
 									"at": "left bottom+8",
@@ -714,17 +591,80 @@ class DueUIConfig {
 						},
 						"element_configs": [
 							{
-								"id": "speed_adjust_label",
+								"id": "requested_speed_label",
 								"type": "label",
+								"value": "Requested Speed: ",
 								"style": {
-									"height": "2em",
-									"width": "25ch"
+									"width": "14ch",
+									"height": "1em",
+									"text-align": "right"
 								},
-								"value": "Current Speed Adjust: ${(state.move.speedFactor * 100).toFixed(0)}%",
 								"position": {
 									"my": "left top",
 									"at": "left+10 top+20",
 									"of": "#print_adjust_panel"
+								},
+							},
+							{
+								"id": "requested_speed",
+								"type": "button",
+								"read_only": true,
+								"value": "${state.move.currentMove.requestedSpeed.toFixed(2)}",
+								"style": {
+									"height": "2.5em",
+									"width": "10ch",
+									"text-align": "right"
+								},
+								"position": {
+									"my": "left center",
+									"at": "right+10 center",
+									"of": "#requested_speed_label"
+								},
+							},
+							{
+								"id": "top_speed_label",
+								"type": "label",
+								"value": "Top Speed: ",
+								"style": {
+									"width": "10ch",
+									"height": "1em",
+									"text-align": "right"
+								},
+								"position": {
+									"my": "left center",
+									"at": "right+25 center",
+									"of": "#requested_speed"
+								},
+							},
+							{
+								"id": "top_speed",
+								"type": "button",
+								"value": "${state.move.currentMove.topSpeed.toFixed(2)}",
+								"read_only": true,
+								"style": {
+									"height": "2.5em",
+									"width": "10ch",
+									"text-align": "right"
+								},
+								"position": {
+									"my": "left center",
+									"at": "right+10 center",
+									"of": "#top_speed_label"
+								},
+							},
+							{
+								"id": "speed_adjust_label",
+								"type": "label",
+								"style": {
+									"height": "1.5em",
+									"margin": "0px",
+									"padding": "0px"
+								},
+								"value": "Speed Adjust (click center button to reset to 100%)",
+								"position": {
+									"my": "left top",
+									"at": "left bottom+30",
+									"of": "#requested_speed_label"
 								},
 							},
 							{
@@ -735,7 +675,7 @@ class DueUIConfig {
 								},
 								"position": {
 									"my": "left top",
-									"at": "left bottom+10",
+									"at": "left bottom",
 									"of": "#speed_adjust_label"
 								},
 								"button_defaults": {
@@ -750,37 +690,23 @@ class DueUIConfig {
 								"values": [
 									[-10, -5, -1,{
 										"type": "button",
-										"read_only": true,
 										"id": "speed_current",
 										"value": "${(state.move.speedFactor * 100).toFixed(0)}%",
+										"actions": {"type": "gcode", "gcode": "M220 S100"}
 									},"+1", "+5", "+10"]
 								],
 								"jog_command": "M220 S${Math.min(parseInt($('#speed_current').html()) + position)}",
 								"direction": "row"
 							},
 							{
-								"id": "speed_reset",
-								"type": "button",
-								"value": "Reset to 100%",
-								"style": {
-									"height": "2.5em",
-									"width": "15ch"
-								},
-								"position": {
-									"my": "right bottom",
-									"at": "right-20 top-10",
-									"of": "#speed_adjust",
-								},
-								"actions": {"type": "gcode", "gcode": "M220 S100"}
-							},
-							{
 								"id": "extrusion_adjust_label",
 								"type": "label",
 								"style": {
-									"height": "2.5em",
-									"width": "25ch"
+									"height": "1.5em",
+									"margin": "0px",
+									"padding": "0px"
 								},
-								"value": "Current Extrusion Adjust: ${(state.move.extruders[0].factor * 100).toFixed(0)}%",
+								"value": "Extrusion Adjust (click center button to reset to 100%)",
 								"position": {
 									"my": "left top",
 									"at": "left bottom+30",
@@ -795,7 +721,7 @@ class DueUIConfig {
 								},
 								"position": {
 									"my": "left top",
-									"at": "left bottom+10",
+									"at": "left bottom",
 									"of": "#extrusion_adjust_label"
 								},
 								"button_defaults": {
@@ -810,28 +736,13 @@ class DueUIConfig {
 								"values": [
 									[-10, -5, -1,{
 										"type": "button",
-										"read_only": true,
 										"id": "extrusion_current",
 										"value": "${(state.move.extruders[0].factor * 100).toFixed(0)}%",
+										"actions": {"type": "gcode", "gcode": "M221 S100 D0"}
 									},"+1", "+5", "+10"]
 								],
 								"jog_command": "M221 S${Math.min(parseInt($('#extrusion_current').html()) + position)} D0",
 								"direction": "row"
-							},
-							{
-								"id": "extrusion_reset",
-								"type": "button",
-								"value": "Reset to 100%",
-								"style": {
-									"height": "2.5em",
-									"width": "15ch"
-								},
-								"position": {
-									"my": "right bottom",
-									"at": "right-20 top-10",
-									"of": "#extrusion_adjust"
-								},
-								"actions": {"type": "gcode", "gcode": "M221 S100 D0"}
 							},
 						]
 					},
@@ -840,7 +751,7 @@ class DueUIConfig {
 						"type": "panel",
 						"style": {
 							"border": "3px solid red",
-							"width": "12ch",
+							"width": "13ch",
 							"height": "565px",
 						},
 						"position": {
@@ -888,7 +799,7 @@ class DueUIConfig {
 										"width": "9ch",
 										"height": "2.5em",
 										"padding": "5px",
-										"margin-top": "9px"
+										"margin-top": "12px"
 									}
 								},
 								"axis": "Z",
@@ -1434,8 +1345,8 @@ class DueUIConfig {
 						"initial_value": "Probe",
 						"tolerance": {
 							"tolerances": [
-								{"limit": 400, "classes": "btn-success"},
-								{"limit": 500, "classes": "btn-warning"},
+								{"limit": 550, "classes": "btn-success"},
+								{"limit": 559, "classes": "btn-warning"},
 								{"limit": 999, "classes": "btn-danger"}
 							],
 							"field": "${state.sensors.probes[0].value}"
@@ -1509,8 +1420,8 @@ class DueUIConfig {
 						"initial_value": "Probe",
 						"tolerance": {
 							"tolerances": [
-								{"limit": 400, "classes": "btn-success"},
-								{"limit": 500, "classes": "btn-warning"},
+								{"limit": 550, "classes": "btn-success"},
+								{"limit": 559, "classes": "btn-warning"},
 								{"limit": 999, "classes": "btn-danger"}
 							],
 							"field": "${state.sensors.probes[0].value}"
@@ -1601,14 +1512,14 @@ class DueUIConfig {
 							"of": "#heightmap"
 						},
 						"cols": 1,
-						"rows": 6,
+						"rows": 7,
 						"style": {
 						},
 						"element_defaults": {
 							"style": {
-								"margin": "12px",
+								"margin": "10px",
 								"width": "20ch",
-								"height": "3.5em"
+								"height": "3.0em"
 							}
 						},
 						"element_configs": [
@@ -1634,7 +1545,8 @@ class DueUIConfig {
 								"value": "Delete Existing heightmap.csv",
 								"actions": [
 									{"type": "deleteFile", "file": "/sys/heightmap.csv",
-										"message": "Heightmap deleted"}
+										"message": "Heightmap deleted"},
+									{"type": "event", "event": "heightmap_refresh", "target": "#heightmap"}
 								]
 							},
 							{
@@ -1648,12 +1560,214 @@ class DueUIConfig {
 								"actions": [
 									{"type": "gcode", "gcode": "G29 S1", "message": "Heightmap loaded"}
 								]
-							}
+							},
+							{
+								"value": "Special Probe",
+								"actions": [
+									{"type": "macro", "macro": "special_probe.g", "message": "Mesh probe started"}
+								]
+							},
 						]
 					},
 				]
 			},
+			{
+				"id": "dueui_panel_control",
+				"type": "tab_panel",
+				"menubar_label": "Control",
+				"element_configs": [
+					{
+						"id": "heater_labels",
+						"type": "heater_labels",
+						"position": {
+							"my": "left top",
+							"at": "left top",
+							"of": "#dueui_panel_control"
+						},
+						"style": {
+							"width": "110px"
+						},
+						"button_defaults": {
+							"classes": "btn btn-secondary",
+							"style": {
+								"width": "100%",
+								"height": "2.5em"
+							}
+						}
+					},
+					{
+						"id": "bed_heater",
+						"type": "heater",
+						"label": "Bed",
+						"position": {
+							"my": "left top",
+							"at": "right+5 top",
+							"of": "#heater_labels"
+						},
+						"element_defaults": {
+							"style": {
+								"height": "2.5em"
+							}
+						},
+						"tolerance": {
+							"tolerances": [
+								{"limit": 2, "classes": "btn-success"},
+								{"limit": 5, "classes": "btn-warning"},
+								{"limit": 999, "classes": "btn-danger"}
+							]
+						},
+						"state": {
+							"states": this.heater_states,
+							"field": "${state.heat.heaters[0].state}"
+						},
+						/*
+						 * The M140 "Q" parameter isn't part of the official RRF yet.
+						 * Substitude the appropriate official commands.
+						 */
+						"actions_chooser": [
+							{"type": "gcode", "gcode": "M140 P0 Q0", "label": "Off"},
+							{"type": "gcode", "gcode": "M140 P0 Q1", "label": "Standby"},
+							{"type": "gcode", "gcode": "M140 P0 Q2", "label": "On"},
+							{"type": "gcode", "gcode": "M562 P0", "label": "Reset"},
+							{"type": "gcode", "gcode": "M303 H0 S${state.heat.beds[0].active[0]}", "label": "Tune"},
+						],
+						"temp_fields": {
+							"current": "${state.heat.heaters[0].current.toFixed(1)}",
+							"active": "${state.heat.beds[0].active[0]}",
+							"standby": "${state.heat.beds[0].standby[0]}",
+						},
+						"set_temp_commands": {
+							"active": "M140 P0 S${value} Q-1",
+							"standby": "M140 P0 R${value} Q-1",
+						}
+					},
+					{
+						"id": "extr1_heater",
+						"type": "heater",
+						"label": "Extr 1",
+						"position": {
+							"my": "left top",
+							"at": "right+10 top",
+							"of": "#bed_heater"
+						},
+						"style": { "width": "110px" },
+						"button_defaults": {
+							"style": {
+								"height": "2.5em"
+							}
+						},
+						"tolerance": {
+							"tolerances": [
+								{"limit": 2, "classes": "btn-success"},
+								{"limit": 5, "classes": "btn-warning"},
+								{"limit": 999, "classes": "btn-danger"}
+							]
+						},
+						"state": {
+							"states": this.heater_states,
+							"field": "${state.heat.heaters[1].state}"
+						},
+						/*
+						 * The T "H" and "Q" parameters aren't part of the official RRF yet.
+						 * Substitude the appropriate official commands.
+						 */
+						"actions_chooser": [
+							{"type": "gcode", "gcode": "T0 H0 Q0", "label": "Off"},
+							{"type": "gcode", "gcode": "T0 H0 Q1", "label": "Standby"},
+							{"type": "gcode", "gcode": "T0 H0 Q2", "label": "On"},
+							{"type": "gcode", "gcode": "M562 P1", "label": "Reset"},
+							{"type": "gcode", "gcode": "M303 H1 S${state.tools[0].active[0]}", "label": "Tune"},
+						],
+						"temp_fields": {
+							"current": "${state.heat.heaters[1].current.toFixed(1)}",
+							"active": "${state.tools[0].active[0]}",
+							"standby": "${state.tools[0].standby[0]}",
+						},
+						"set_temp_commands": {
+							"active": "G10 P0 S${value}",
+							"standby": "G10 P0 R${value}"
+						}
+					},
+					{
+						"id": "main_macros",
+						"type": "macro_grid",
+						"position": {
+							"my": "left top",
+							"at": "right+25 top",
+							"of": "#extr1_heater"
+						},
+						"button_defaults": {
+							"style": { "width": "12ch", "height": "2.5em", "margin": "2px" }
+						},
+						"rows": 10,
+						"cols": 3,
+						"direction": "row",
+						"autofill_macros": true,
+						"directory": "/macros",
+						"sort_autofill": "file",
+						"strip_directory": true,
+						"strip_prefix": true,
+						"strip_suffix": true
+					},
+					{
+						"id": "fan_0_label",
+						"type": "label",
+						"initial_value": "<b>Fan 0<br>---%</b>",
+						"value": "<b>Fan 0<br>${state.fans[0].value * 100}%</b>",
+						"position": {
+							"my": "left top",
+							"at": "right+150 top+10",
+							"of": "#main_macros"
+						}
+					},
+					{
+						"id": "fan_0",
+						"type": "slider",
+						"style": {
+							"width": "3ch",
+							"height": "30ch"
 
+						},
+						"position": {
+							"my": "center top",
+							"at": "center bottom+10",
+							"of": "#fan_0_label"
+						},
+						"min": 0,
+						"max": 100,
+						"step": 5,
+						"orientation": "vertical",
+						"value": "${state.fans[0].value * 100}",
+						"actions": {"type": "gcode", "gcode": "M106 P0 S${value / 100.0}"}
+					},
+					{
+						"id": "fan_1_label",
+						"type": "label",
+						"initial_value": "<b>Fan 1<br>---%</b>",
+						"value": "<b>Fan 1<br>${state.fans[1].value * 100}%</b>",
+						"position": {
+							"my": "left top",
+							"at": "right+10 top",
+							"of": "#fan_0_label"
+						}
+					},
+					{
+						"id": "fan_1",
+						"type": "slider",
+						"style": {
+							"height": "30ch"
+						},
+						"position": {
+							"my": "center top",
+							"at": "center bottom+10",
+							"of": "#fan_1_label"
+						},
+						"min": 0, "max": 100, "step": 5, "orientation": "vertical",
+						"value": "${state.fans[1].value * 100}",
+						"actions": {"type": "gcode", "gcode": "M106 P1 S${value / 100.0}"}
+					},
+				]
+			},
 			{
 				"id": "dueui_panel_console",
 				"type": "tab_panel",
@@ -1710,7 +1824,7 @@ class DueUIConfig {
 						"new_entries_at_top": true
 					}
 				]
-			}
+			},
 		]
 	};
 
@@ -1737,4 +1851,5 @@ class DueUIConfig {
 		"unknown": {"label": "?", "classes": "btn-secondary"},
 	};
 }
+
 ```

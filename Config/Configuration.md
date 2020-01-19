@@ -20,7 +20,7 @@ DueUIConfig({
 })
 ```
 
-DueUI version 2 changes that slightly and introduces some
+DueUI version 3 changes that slightly and introduces some
 additional features.  Instead of a JSONP document, the config
 is now a Javascript class.  Converting your existing
 config to the new format is easy...
@@ -51,10 +51,10 @@ class DueUIConfig {
 The content of the dueui_content and status_map
 objects requires no further reformatting.
 
-### Templates and Constants
+### Functions, Templates, and Constants
 
 One of the new features this enables is the capability
-of creating templates and constants for things you
+of creating functions, templates and constants for things you
 use often.  For instance, I have an axis "position" widget on
 3 different pages that are formatted exactly the same.
 Only the "id" and the screen "position" attributes differ.
@@ -163,6 +163,57 @@ parameters.  It also allows you to make changes in
 `MyButtonStyle` that are automatically applied to
 all the buttons that use it.
 
+Here's an example of a function that you can use in
+your config:
+
+```javascript
+class DueUIConfig {
+	calculateLayers(state) {
+		let rtn = "";
+		if (state.state.status == 'idle' || state.job.file.height == 0) {
+			rtn += "0/";
+		} else {
+			rtn += ((state.move.axes[2].machinePosition / state.job.file.height) * state.job.file.numLayers).toFixed(0) + "/";
+		}
+
+		if (state.job.file.numLayers != null) {
+			rtn += state.job.file.numLayers;
+		} else {
+			rtn += "0";
+		}
+		return rtn;
+	}
+	
+	...
+	
+		{
+			"id": "bylayer",
+			"type": "button",
+			"classes": "btn-primary",
+			"style": {
+				"text-align": "right",
+				"width": "10ch"
+			},
+			"read_only": true,
+			"value": "${DueUIConfig.calculateLayers(state)}",
+			"position": {
+				"my": "left top",
+				"at": "left bottom+8",
+				"of": "#byfilament"
+			}
+		},
+	
+```
+
+Early on in the development of the Duet Software Framework,
+the ability to retrieve the currently printing layer was missing.
+I had to create a function to calculate the layer based on the
+total height of the print, the total number of layers, and the
+current Z position.  By adding this function to the top of
+DueUIConfig, I was able to reference it in a button further
+down in the config.   
+
+
 Things to note:
 * You can only reference top-level objects.  One
   parameter in dueui_contents cannot reference another
@@ -173,7 +224,9 @@ being the DueUIConfig class.
 
 ### Referencing Printer State
 
-
+You'll have noticed many config references like "${state...}".
+This is how you reference the current state of the printer.
+See [[Printer State]] for more information  
    
 ### IDs
 
