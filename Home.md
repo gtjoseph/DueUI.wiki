@@ -71,9 +71,17 @@ and your printer.  No data is EVER sent to [DueUI Online](http://dueui.org/).
 	*  Unzip the downloaded file. 
 	*  Point your browser at http://<your_sbc>/dueui
 
-* Install DueUI in the webserver enviuronment of your choice:
-DueUI doesn't have any active server-side components.  All it needs is
+* Install DueUI in the webserver enviuronment of your choice
+
+   DueUI doesn't have any active server-side components.  All it needs is
 a place where its files can be served to the browser.
+
+* Install DueUI on an Android tablet
+
+   Download the APK from http://dueui.org/v3/DueUI.apk and install it.
+   It's just a simple wrapper around the Android WebView.  You can
+   configure it to load DueUI from any of the above installation locations.
+
 
 ### Configuration
 
