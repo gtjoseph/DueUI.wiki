@@ -1,17 +1,8 @@
 ```javascript
 /*
- * This configuration file is a sample for use with a Duet3 and
- * the Duet Software Framework.
- * 
- * The only difference between this config and one for a Duet2,
- * Maestro or Duet3 in standalone mode are the references to
- * ${state...}.  See the Wiki for more info on Printer State.
- * 
- * There are also some M140 and T command parameters that I have
- * in my RRF which @dc42 has yet to accept.  They're noted below.
- * Just change them to the commands you like. 
+ * This configuration file is a sample for use with any
+ * Duet in Standalone mode.
  */
-
 class DueUIConfig {
 
 	calculateLayers(state) {
@@ -51,24 +42,24 @@ class DueUIConfig {
 			},
 			"state": {
 				"states": [
-					{"state": false, "classes": "btn-warning"},
-					{"state": true, "classes": "btn-success"}
+					{"state": 0, "classes": "btn-warning"},
+					{"state": 1, "classes": "btn-success"}
 				]
 			}
 		},
 		"direction": "column",
 		"axes": [
 			{"label": "X:  ", "gcode_axis": "X",
-				"position_field": "${state.move.axes[0].machinePosition.toFixed(3).padStart(7)}",
-				"state_field": "${state.move.axes[0].homed}"
+				"position_field": "${state.coords.machine[0].toFixed(3).padStart(7)}",
+				"state_field": "${state.coords.axesHomed[0]}"
 			},
 			{"label": "Y:  ", "gcode_axis": "Y",
-				"position_field": "${state.move.axes[1].machinePosition.toFixed(3).padStart(7)}",
-				"state_field": "${state.move.axes[1].homed}"
+				"position_field": "${state.coords.machine[1].toFixed(3).padStart(7)}",
+				"state_field": "${state.coords.axesHomed[1]}"
 			},
 			{"label": "Z:  ", "gcode_axis": "Z",
-				"position_field": "${state.move.axes[2].machinePosition.toFixed(3).padStart(7)}",
-				"state_field": "${state.move.axes[2].homed}"
+				"position_field": "${state.coords.machine[2].toFixed(3).padStart(7)}",
+				"state_field": "${state.coords.axesHomed[2]}"
 			},
 		]
 	};
@@ -123,16 +114,16 @@ class DueUIConfig {
 					},
 					"state": {
 						"states": [
-							{ "state": false, "classes": "btn-danger", "value": "ATX is<br>Off",
+							{ "state": 0, "classes": "btn-danger", "value": "ATX is<br>Off",
 								"actions": {"type": "gcode", "gcode": "M80", "message": "Power ON"}
 							},
-							{ "state": true, "classes": "btn-success", "value": "ATX is<br>On",
+							{ "state": 1, "classes": "btn-success", "value": "ATX is<br>On",
 								"actions": {"type": "gcode", "gcode": "M81", "message": "Power OFF"}
 							}
 						],
-						"field": "${state.state.atxPower}"
+						"field": "${state.params.atxPower}"
 					},
-					"value": "ATX Pwr",
+					"value": 'ATX Pwr',
 				},
 				{
 					"id": "log",
@@ -194,9 +185,9 @@ class DueUIConfig {
 								"show_action_button": true,
 								"sort": "label",
 								"style": {
-									"width": "30ch",
-									"height": "2em",
-									"font-size": "20px"
+									"width": "620px",
+									"height": "3em",
+									"font-size": "18px"
 								},
 								"position": {
 									"my": "left top",
@@ -223,7 +214,7 @@ class DueUIConfig {
 							{
 								"id": "bed_button",
 								"type": "button",
-								"value": "${state.heat.heaters[0].current.toFixed(1)}",
+								"value": "${state.temps.bed.current.toFixed(1)}",
 								"style": {
 									"width": "10ch",
 									"height": "2em"
@@ -240,16 +231,12 @@ class DueUIConfig {
 										{"limit": 999, "classes": "btn-danger"}
 									]
 								},
-								/*
-								 * The M140 "Q" parameter isn't part of the official RRF yet.
-								 * Substitude the appropriate official commands.
-								 */
 								"actions_chooser": [
-									{"type": "gcode", "gcode": "M140 P0 Q0", "label": "Off"},
-									{"type": "gcode", "gcode": "M140 P0 Q1", "label": "Standby"},
-									{"type": "gcode", "gcode": "M140 P0 Q2", "label": "On"},
+									{"type": "gcode", "gcode": 'M118 P3 S"Unsupported in this version of RRF"', "label": "Off"},
+									{"type": "gcode", "gcode": "M144 P0 S0", "label": "Standby"},
+									{"type": "gcode", "gcode": "M144 P0 S1", "label": "On"},
 									{"type": "gcode", "gcode": "M562 P0", "label": "Reset"},
-									{"type": "gcode", "gcode": "M303 H0 S${state.heat.beds[0].active[0]}", "label": "Tune"},
+									{"type": "gcode", "gcode": "M303 H0 S${state.temps.beds.active}", "label": "Tune"},
 								],
 							},
 							{
@@ -271,7 +258,7 @@ class DueUIConfig {
 							{
 								"id": "extr1_button",
 								"type": "button",
-								"value": "${state.heat.heaters[1].current.toFixed(1)}",
+								"value": "${state.temps.current[1].toFixed(1)}",
 								"style": {
 									"width": "10ch",
 									"height": "2em"
@@ -288,16 +275,12 @@ class DueUIConfig {
 										{"limit": 999, "classes": "btn-danger"}
 									]
 								},
-								/*
-								 * The T "H" and "Q" parameters aren't part of the official RRF yet.
-								 * Substitude the appropriate official commands.
-								 */
 								"actions_chooser": [
-									{"type": "gcode", "gcode": "T0 H0 Q0", "label": "Off"},
-									{"type": "gcode", "gcode": "T0 H0 Q1", "label": "Standby"},
-									{"type": "gcode", "gcode": "T0 H0 Q2", "label": "On"},
+									{"type": "gcode", "gcode": "T-1", "label": "Off"},
+									{"type": "gcode", "gcode": 'M118 P3 S"Unsupported in this version of RRF"', "label": "Standby"},
+									{"type": "gcode", "gcode": "T0", "label": "On"},
 									{"type": "gcode", "gcode": "M562 P1", "label": "Reset"},
-									{"type": "gcode", "gcode": "M303 H1 S${state.tools[0].active[0]}", "label": "Tune"},
+									{"type": "gcode", "gcode": "M303 H1 S${state.temps.tools.active[0]}", "label": "Tune"},
 								],
 							},
 							{
@@ -332,48 +315,17 @@ class DueUIConfig {
 							"of": "#files_panel"
 						},
 						"element_configs": [
-							{
+							extendObject(true, {}, this.axes_position, {
 								"id": "position_print",
-								"type": "position",
 								"style": {
-									"width": "400px"
+									"width": "425px",
 								},
 								"button_defaults": {
 									"read_only": true,
-									"style": {
-										"height": "2.5em",
-										"margin-top": "3px",
-										"margin-left": "5px",
-										"margin-right": "5px",
-									},
-									"state": {
-										"states": [
-											{"state": false, "classes": "btn-warning"},
-											{"state": true, "classes": "btn-success"}
-										]
-									}
-								},
-								"position": {
-									"my": "left top",
-									"at": "left+20 top+10",
-									"of": "#print_current_position_panel"
-								},
+									"width": "15em"
+								},									
 								"direction": "row",
-								"axes": [
-									{"label": "X:  ", "gcode_axis": "X",
-										"position_field": "${state.move.axes[0].machinePosition.toFixed(3).padStart(7)}",
-										"state_field": "${state.move.axes[0].homed}"
-									},
-									{"label": "Y:  ", "gcode_axis": "Y",
-										"position_field": "${state.move.axes[1].machinePosition.toFixed(3).padStart(7)}",
-										"state_field": "${state.move.axes[1].homed}"
-									},
-									{"label": "Z:  ", "gcode_axis": "Z",
-										"position_field": "${state.move.axes[2].machinePosition.toFixed(3).padStart(7)}",
-										"state_field": "${state.move.axes[2].homed}"
-									},
-								]
-							},
+							})
 						]
 					},
 					{
@@ -401,7 +353,7 @@ class DueUIConfig {
 								"style": {
 									"height": "3ch",
 								},
-								"value": "Current/Last File:  ${state.job.file.fileName ? state.job.file.fileName.basename() : 'Not printing'}",
+								"value": "Current/Last File:  ${state.status == 'P' ? 'unknown' : 'Not printing'}",
 								"position": {
 									"my": "left top",
 									"at": "left+10 top+10",
@@ -421,7 +373,8 @@ class DueUIConfig {
 							{
 								"id": "print_progress",
 								"type": "progress",
-								"value": "${((state.job.file.printTime / ((state.job.timesLeft.filament + state.job.file.printTime) || 1)) * 100)}",
+//								"value": "${((state.job.file.printTime / ((state.job.timesLeft.filament + state.job.file.printTime) || 1)) * 100)}",
+								"value": 0,
 								"max": 100,
 								"classes": "bg-success",
 								"style": {
@@ -453,7 +406,8 @@ class DueUIConfig {
 									"padding": "0px",
 									"width": "17ch"
 								},
-								"value": "${DueUI.formatElapsed(state.job.duration)} / ${DueUI.formatElapsed(state.job.file.printTime)}",
+//								"value": "${DueUI.formatElapsed(state.job.duration)} / ${DueUI.formatElapsed(state.job.file.printTime)}",
+								"value": "0:00:00",
 								"initial_value": "0:00:00",
 								"position": {
 									"my": "left top",
@@ -483,7 +437,8 @@ class DueUIConfig {
 									"width": "10ch"
 								},
 								"read_only": true,
-								"value": "${(state.job.duration != null && state.job.file.printTime > 0) ? DueUI.formatElapsed(state.job.file.printTime - ((state.job.duration / state.job.file.printTime) * state.job.file.printTime)) : \"0:00:00\"}",
+//								"value": "${(state.job.duration != null && state.job.file.printTime > 0) ? DueUI.formatElapsed(state.job.file.printTime - ((state.job.duration / state.job.file.printTime) * state.job.file.printTime)) : \"0:00:00\"}",
+								"value": "0:00:00",
 								"initial_value": "0:00:00",
 								"position": {
 									"my": "left top",
@@ -500,7 +455,8 @@ class DueUIConfig {
 									"width": "10ch"
 								},
 								"read_only": true,
-								"value": "${DueUI.formatElapsed(state.job.timesLeft.filament)}",
+//								"value": "${DueUI.formatElapsed(state.job.timesLeft.filament)}",
+								"value": "0:00:00",
 								"initial_value": "0:00:00",
 								"position": {
 									"my": "left top",
@@ -517,7 +473,8 @@ class DueUIConfig {
 									"width": "10ch"
 								},
 								"read_only": true,
-								"value": "${DueUIConfig.calculateLayers(state)}",
+//								"value": "${DueUIConfig.calculateLayers(state)}",
+								"value": "0:00:00",
 								"position": {
 									"my": "left top",
 									"at": "left bottom+8",
@@ -609,7 +566,7 @@ class DueUIConfig {
 								"id": "requested_speed",
 								"type": "button",
 								"read_only": true,
-								"value": "${state.move.currentMove.requestedSpeed.toFixed(2)}",
+								"value": "${state.speeds.requested.toFixed(2)}",
 								"style": {
 									"height": "2.5em",
 									"width": "10ch",
@@ -639,7 +596,7 @@ class DueUIConfig {
 							{
 								"id": "top_speed",
 								"type": "button",
-								"value": "${state.move.currentMove.topSpeed.toFixed(2)}",
+								"value": "${state.speeds.top.toFixed(2)}",
 								"read_only": true,
 								"style": {
 									"height": "2.5em",
@@ -691,7 +648,7 @@ class DueUIConfig {
 									[-10, -5, -1,{
 										"type": "button",
 										"id": "speed_current",
-										"value": "${(state.move.speedFactor * 100).toFixed(0)}%",
+										"value": "${state.params.speedFactor.toFixed(0)}%",
 										"actions": {"type": "gcode", "gcode": "M220 S100"}
 									},"+1", "+5", "+10"]
 								],
@@ -737,7 +694,7 @@ class DueUIConfig {
 									[-10, -5, -1,{
 										"type": "button",
 										"id": "extrusion_current",
-										"value": "${(state.move.extruders[0].factor * 100).toFixed(0)}%",
+										"value": "${state.params.extrFactors[0].toFixed(0)}%",
 										"actions": {"type": "gcode", "gcode": "M221 S100 D0"}
 									},"+1", "+5", "+10"]
 								],
@@ -768,14 +725,14 @@ class DueUIConfig {
 							{
 								"id": "babystep_z_p_button",
 								"type": "button",
-								"value": "Baby<br>Z: ${state.move.babystepZ.toFixed(2)}",
+								"value": "Baby<br>Z: ${state.params.babystep.toFixed(2)}",
 								"tolerance": {
 									"tolerances": [
 										{ "limit": 0.000, "classes": "btn-success"},
 										{ "limit": 0.100, "classes": "btn-warning"},
 										{ "limit": 999.0, "classes": "btn-danger"}
 									],
-									"field": "${state.move.babystepZ}"
+									"field": "${state.params.babystep}"
 								},
 								"initial_value": "Baby<br>Z:",
 								"style": {"width": "9ch", "height": "4em"},
@@ -824,7 +781,7 @@ class DueUIConfig {
 				"type": "tab_panel",
 				"menubar_label": "Movement",
 				"element_configs": [
-					extendObject(this.axes_position, {
+					extendObject(true, {}, this.axes_position, {
 						"id": "movement_position",
 						"position": {
 							"my": "left top",
@@ -835,7 +792,7 @@ class DueUIConfig {
 					{
 						"id": "babystep_button",
 						"type": "button",
-						"value": "Z baby: ${state.move.babystepZ.toFixed(2)}",
+						"value": "Z baby: ${state.params.babystep.toFixed(2)}",
 						"style": {
 							"width": "15ch",
 							"height": "2.5em",
@@ -846,7 +803,7 @@ class DueUIConfig {
 								{ "limit": 0.100, "classes": "btn-warning"},
 								{ "limit": 999.0, "classes": "btn-danger"}
 							],
-							"field": "${state.move.babystepZ}"
+							"field": "${state.params.babystep}"
 						},
 						"initial_value": "ZBS:",
 						"position": {
@@ -1341,7 +1298,7 @@ class DueUIConfig {
 						"id": "probe_movement",
 						"type": "button",
 						"read_only": true,
-						"value": "Probe: ${state.sensors.probes[0].value}",
+						"value": "Probe: ${state.sensors.probeValue}",
 						"initial_value": "Probe",
 						"tolerance": {
 							"tolerances": [
@@ -1349,7 +1306,7 @@ class DueUIConfig {
 								{"limit": 559, "classes": "btn-warning"},
 								{"limit": 999, "classes": "btn-danger"}
 							],
-							"field": "${state.sensors.probes[0].value}"
+							"field": "${state.sensors.probeValue}"
 						},
 						"style": {
 							"width": "175px",
@@ -1404,7 +1361,7 @@ class DueUIConfig {
 				"type": "tab_panel",
 				"menubar_label": "HeightMap",
 				"element_configs": [
-					extendObject(this.axes_position, {
+					extendObject(true, {}, this.axes_position, {
 						"id": "heightmap_position",
 						"position": {
 							"my": "left top",
@@ -1416,7 +1373,7 @@ class DueUIConfig {
 						"id": "probe_heightmap",
 						"type": "button",
 						"read_only": true,
-						"value": "Probe: ${state.sensors.probes[0].value}",
+						"value": "Probe: ${state.sensors.probeValue}",
 						"initial_value": "Probe",
 						"tolerance": {
 							"tolerances": [
@@ -1424,7 +1381,7 @@ class DueUIConfig {
 								{"limit": 559, "classes": "btn-warning"},
 								{"limit": 999, "classes": "btn-danger"}
 							],
-							"field": "${state.sensors.probes[0].value}"
+							"field": "${state.sensors.probeValue}"
 						},
 						"style": {
 							"height": "2.5em",
@@ -1618,27 +1575,23 @@ class DueUIConfig {
 						},
 						"state": {
 							"states": this.heater_states,
-							"field": "${state.heat.heaters[0].state}"
+							"field": "${state.temps.state[0]}"
 						},
-						/*
-						 * The M140 "Q" parameter isn't part of the official RRF yet.
-						 * Substitude the appropriate official commands.
-						 */
 						"actions_chooser": [
-							{"type": "gcode", "gcode": "M140 P0 Q0", "label": "Off"},
-							{"type": "gcode", "gcode": "M140 P0 Q1", "label": "Standby"},
-							{"type": "gcode", "gcode": "M140 P0 Q2", "label": "On"},
+							{"type": "gcode", "gcode": 'M118 P3 S"Unsupported in this version of RRF"', "label": "Off"},
+							{"type": "gcode", "gcode": "M144 P0 S0", "label": "Standby"},
+							{"type": "gcode", "gcode": "M144 P0 S1", "label": "On"},
 							{"type": "gcode", "gcode": "M562 P0", "label": "Reset"},
-							{"type": "gcode", "gcode": "M303 H0 S${state.heat.beds[0].active[0]}", "label": "Tune"},
+							{"type": "gcode", "gcode": "M303 H0 S${state.temps.beds.active}", "label": "Tune"},
 						],
 						"temp_fields": {
-							"current": "${state.heat.heaters[0].current.toFixed(1)}",
-							"active": "${state.heat.beds[0].active[0]}",
-							"standby": "${state.heat.beds[0].standby[0]}",
+							"current": "${state.temps.bed.current.toFixed(1)}",
+							"active": "${state.temps.bed.active}",
+							"standby": "${state.temps.bed.standby}",
 						},
 						"set_temp_commands": {
-							"active": "M140 P0 S${value} Q-1",
-							"standby": "M140 P0 R${value} Q-1",
+							"active": "M140 P0 S${value}",
+							"standby": "M140 P0 R${value}",
 						}
 					},
 					{
@@ -1665,23 +1618,19 @@ class DueUIConfig {
 						},
 						"state": {
 							"states": this.heater_states,
-							"field": "${state.heat.heaters[1].state}"
+							"field": "${state.temps.state[1]}"
 						},
-						/*
-						 * The T "H" and "Q" parameters aren't part of the official RRF yet.
-						 * Substitude the appropriate official commands.
-						 */
 						"actions_chooser": [
-							{"type": "gcode", "gcode": "T0 H0 Q0", "label": "Off"},
-							{"type": "gcode", "gcode": "T0 H0 Q1", "label": "Standby"},
-							{"type": "gcode", "gcode": "T0 H0 Q2", "label": "On"},
+							{"type": "gcode", "gcode": "T-1", "label": "Off"},
+							{"type": "gcode", "gcode": 'M118 P3 S"Unsupported in this version of RRF"', "label": "Standby"},
+							{"type": "gcode", "gcode": "T0", "label": "On"},
 							{"type": "gcode", "gcode": "M562 P1", "label": "Reset"},
-							{"type": "gcode", "gcode": "M303 H1 S${state.tools[0].active[0]}", "label": "Tune"},
+							{"type": "gcode", "gcode": "M303 H1 S${state.temps.tools.active[0]}", "label": "Tune"},
 						],
 						"temp_fields": {
-							"current": "${state.heat.heaters[1].current.toFixed(1)}",
-							"active": "${state.tools[0].active[0]}",
-							"standby": "${state.tools[0].standby[0]}",
+							"current": "${state.temps.current[1].toFixed(1)}",
+							"active": "${state.temps.tools.active[0]}",
+							"standby": "${state.temps.tools.standby[0]}",
 						},
 						"set_temp_commands": {
 							"active": "G10 P0 S${value}",
@@ -1713,7 +1662,7 @@ class DueUIConfig {
 						"id": "fan_0_label",
 						"type": "label",
 						"initial_value": "<b>Fan 0<br>---%</b>",
-						"value": "<b>Fan 0<br>${state.fans[0].value * 100}%</b>",
+						"value": "<b>Fan 0<br>${state.params.fanPercent[0]}%</b>",
 						"position": {
 							"my": "left top",
 							"at": "right+150 top+10",
@@ -1737,14 +1686,14 @@ class DueUIConfig {
 						"max": 100,
 						"step": 5,
 						"orientation": "vertical",
-						"value": "${state.fans[0].value * 100}",
+						"value": "${state.params.fanPercent[0]}",
 						"actions": {"type": "gcode", "gcode": "M106 P0 S${value / 100.0}"}
 					},
 					{
 						"id": "fan_1_label",
 						"type": "label",
 						"initial_value": "<b>Fan 1<br>---%</b>",
-						"value": "<b>Fan 1<br>${state.fans[1].value * 100}%</b>",
+						"value": "<b>Fan 1<br>${state.params.fanPercent[1]}%</b>",
 						"position": {
 							"my": "left top",
 							"at": "right+10 top",
@@ -1763,7 +1712,7 @@ class DueUIConfig {
 							"of": "#fan_1_label"
 						},
 						"min": 0, "max": 100, "step": 5, "orientation": "vertical",
-						"value": "${state.fans[1].value * 100}",
+						"value": "${state.params.fanPercent[0]}",
 						"actions": {"type": "gcode", "gcode": "M106 P1 S${value / 100.0}"}
 					},
 				]
@@ -1830,17 +1779,20 @@ class DueUIConfig {
 
 	status_map = {
 		"idle": {"label": "Idle", "classes": "btn-success"},
-		"P": {"label": "Printing", "classes": "btn-success"},
-		"S": {"label": "Stopped", "classes": "btn-warning"},
 		"C": {"label": "Starting Up", "classes": "btn-success"},
+		"I": {"label": "Idle", "classes": "btn-success"},
 		"paused": {"label": "Paused", "classes": "btn-primary"},
 		"pausing": {"label": "Pausing", "classes": "btn-success"},
 		"resuming": {"label": "Resuming", "classes": "btn-success"},
 		"busy": {"label": "Busy", "classes": "btn-success"},
+		"B": {"label": "Busy", "classes": "btn-success"},
 		"updating": {"label": "Updating", "classes": "btn-danger"},
 		"halted": {"label": "Halted", "classes": "btn-danger"},
+		"S": {"label": "Stopped", "classes": "btn-warning"},
 		"off": {"label": "Off", "classes": "btn-danger"},
+		"O": {"label": "Off", "classes": "btn-danger"},
 		"processing": {"label": "Processing", "classes": "btn-primary"},
+		"P": {"label": "Printing", "classes": "btn-success"},
 		"simulating": {"label": "Simulating", "classes": "btn-primary"},
 		"connected": {"label": "Connected", "classes": "btn-success"},
 		"connecting": {"label": "Connecting", "classes": "btn-warning"},

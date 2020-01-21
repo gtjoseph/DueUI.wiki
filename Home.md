@@ -99,6 +99,9 @@ time from a browser, you'll get the following settings screen:
 
 [[img/Screenshot_Settings.png]]
 
+* **Backend Type**: Select either:
+  * **Standalone** for any Duet in standalone mode.  I.E.  No SBC/DSF.
+  * **DSF** for a Duet contriolled with an SBC and the DSF.
 * **Duet hostname or IP address**: This is the hostname or
 IP address of the Duet or the SBC/DSF.
 * **Duet password**: If you've set a password with `M551`, enter it here otherwise
@@ -108,14 +111,12 @@ reside on the Duet, or SBC/DSF, or even on the server that hosts DueUI.  Most fo
 have it there though.  You can leave it blank if your config file is at 
 `/sys/dueui_config.json` on either the Duet or SBC/DSF.  Otherwise specify
 the full URL.
-* **Backend Type**: Select either:
-  * **Non-DSF** for any Duet in standalone mode.  I.E.  No SBC/DSF.
-  * **DSF** for a Duet contriolled with an SBC and the DSF.
 * **Status poll intervals**: In Non-DSF mode, DueUI has to poll the Duet
 to get status information.  These fields control the interval.
 Beware!  Polling consumes resources from the Duet itself and each instance of the
 DWC and DueUI has to poll when not in DSF mode.  If you're going to have mutiple
 clients running at the same time, you may wish to increase the intervals.
+The intervals will be hidden if then "DSF" backend is selected.
   * **Level 1**: This level has most of the status information in it
   and should be polled between every 500 and 1000 milliseconds.
   * **Level 2**: For testing purposes.  Leave at "0" (disabled).

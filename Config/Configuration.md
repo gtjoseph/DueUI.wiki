@@ -267,13 +267,13 @@ be defined before the one that's referencing it.  In the above example, if "mybu
 isn't already defined, "some_other_element" won't be able to position itself and
 will fail.
 
-### Sample Config
+### Sample Configs
 
-This is a sample config file for a Duet3 and the Duet Software Framework.
-It's the one I use to test the elements but it's not the most elegant
-or efficient. 
+There are two samples config files, one for use in a DSF environment,
+and one for Standalone.
 
-[[Sample Config for Duet3]]
+[[Sample Config for DSF]]
+[[Sample Config for Standalone]]
 
 ### Problems
 
