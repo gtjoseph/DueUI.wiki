@@ -19,6 +19,8 @@ and allows you to set the heater's "active" temperature.
 * The fourth element is an input box with a submit button that display's 
 and allows you to set the heater's "standby" temperature.
 
+The display of two input boxes can be suppressed.  See "show_set_fields" below.
+
 ```javascript
 {
 	/*
@@ -68,22 +70,21 @@ and allows you to set the heater's "standby" temperature.
 	
 	/*
 	 * State controls the color of the top button.  
-	 * Heater states are:
-	 * 0: Off
-	 * 1: Standby
-	 * 2: On (active)
-	 * 3: Fault detected
-	 * 4: Currently in PID tuning
+	 * Heater states for RRF 3 are:
+	 * off: Off
+	 * standby: Standby
+	 * active: On (active)
+	 * fault: Fault detected
+	 * tuning: Currently in PID tuning
 	 *
-	 * Notice that there are no quotes around the state values.
 	 */
 	"state": {
 		"states": [
-			{"state": 0, "classes": "btn-secondary"},
-			{"state": 1, "classes": "btn-warning"},
-			{"state": 2, "classes": "btn-success"},
-			{"state": 3, "classes": "btn-danger"},
-			{"state": 4, "classes": "btn-info"}
+			{"state": "off", "classes": "btn-secondary"},
+			{"state": "standby", "classes": "btn-warning"},
+			{"state": "active", "classes": "btn-success"},
+			{"state": "fault", "classes": "btn-danger"},
+			{"state": "tuning", "classes": "btn-info"}
 		],
 		"field": "${status.heat.heaters[1].state}"
 	},
@@ -121,5 +122,11 @@ and allows you to set the heater's "standby" temperature.
 		"active": "G10 P0 R${value}",
 		"standby": "G10 P0 S${value}"
 	}
+	
+	/*
+	 * The two input fields for setting the active and standby can be hidden
+	 * if desired.  The default is to show them.
+	 */
+	 "show_set_fields": false
 }
 ```
