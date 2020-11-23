@@ -30,11 +30,13 @@ plus refresh and action buttons already defined.
 	"strip_suffix": true,
 	
 	/*
-	 * You can sort them based on the "file"
-	 * name which would include any "XX_" prefix
-	 * or you can sort them based on the "label"
-	 * after any of the following transforms are done.
+	 * You can sort them by the "file"
+	 * name which would include any "XX_" prefix,
+	 * by the "label" after any of the "strip"
+	 * transforms are done, or by the "date".
+	 * You can also append the sort orders
+	 * "asc" or "desc" with "asc" being the default
 	 */
-	"sort": "label",
+	"sort": "label,desc",
 	
 }

@@ -3,53 +3,40 @@ The dueui_config.json file is organized as a tree of "elements".  Not to be conf
 with HTML elements, a DueUI element is either a container such as a
 "panel" or a "widget" such as a "button".
 
-In previous version of DueUI, the config file was a JSONP formatted document
-that looked something like this:
-```javascript
-DueUIConfig({
-	"dueui_content": {
-		"id": "dueui",
-		"type": "tabbed_panel",
-		
-		/* All content goes here */
-	},
-	
-	"status_map": {
-		/* Map of status codes to display names */
-	}
-})
-```
+In DueUI 3.x, although the configuration file has the ".json"
+file suffix, it's actually a full-fledged Javascsript script.
+The UI layout is contained in a class named DueUIConfig which
+can contain not only layout settings but actual code as well.
 
-DueUI version 3 changes that slightly and introduces some
-additional features.  Instead of a JSONP document, the config
-is now a Javascript class.  Converting your existing
-config to the new format is easy...
+New in DueUI 3.2.0 is the ability to specify DueUI settings
+like the Duet hostname, password, theme, etc. in the dueui_config.json
+file.  It's contained in a class named DueUISettings and looks
+like the following:
 
 ```javascript
-// The first line is now a class declaration
+class DueUISettings {
+	backend_type = "STANDALONE";
+	duet_debug_polling_enabled = 0;
+	duet_host = "192.168.0.200";
+	duet_password = "reprap";
+	duet_poll_interval_1 = 500;
+	duet_poll_interval_2 = 0;
+	duet_poll_interval_3 = 3000;
+	duet_polling_enabled = 1;
+	dueui_settings_dont_send_gcode = 0;
+	dueui_test_mode = 0;
+	theme = "Darkly";
+}
+
 class DueUIConfig {
-
-// Remove the double quotes around the top level
-// element names and replace the ":" with an "="
-	dueui_content = {
-		"id": "dueui",
-		"type": "tabbed_panel",
-		
-		/* All content goes here */
-// Replace the ',' at the end of the dueui_config
-// section with a ';'		
-	};
-
-// Same for status_map	
-	status_map = {
-		/* Map of status codes to display names */
-	};
-// End with just a single '}' instead of '})'	
+ ...
 }
 ```
 
-The content of the dueui_content and status_map
-objects requires no further reformatting.
+You don't need to specify all of the settings, just the ones you want
+changed from the defaults.
+
+
 
 ### Functions, Templates, and Constants
 

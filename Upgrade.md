@@ -1,5 +1,9 @@
 ## Please read these notes carefully!
-## You MUST make changes to your config to use this version of DueUI.
+
+## 3.2.0
+There are no changes necessary to upgrade to 3.2.0 from 3.0.2.
+
+## 3.0.2
 
 
 ### Changes
