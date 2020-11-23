@@ -7,8 +7,8 @@
 ### [[Home]]
 ### Printer State
 * [[Overview|Printer State]]
-* [[Duet3 / DSF|State Duet3-DSF]]
-* [[Duet2 / No DSF|State Duet2-NoDSF]]
+* [[RRF 3.1 DSF|State RRF 3.1 DSF]]
+* [[RRF 3.1 Standalone|State RRF 3.1 Standalone]]
 
 ### Configuration 
 * [[Overview|Configuration]]
