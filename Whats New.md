@@ -3,7 +3,7 @@
 ### 3.2.0
 
 - Refactor to autodetect DSF vs Standalone mode and make
-  implementation cleaner.
+  implementation cleaner.  See [[Upgrade]]!!!
 
 - Fix bugs in Standalone mode with displaying status and
   print filename.

@@ -1,690 +1,737 @@
 This is a sample state object from a Duet3 / DuetSoftwareFramework
-installation as of 2020-01-19.
+installation as of 2020-11-23.
 
 ```
 {
-   "result" : {
-      "channels" : {
-         "autoPause" : {
-            "compatibility" : 1,
-            "feedrate" : 50.000004,
-            "lineNumber" : 0,
-            "relativeExtrusion" : true,
-            "relativePositioning" : false,
-            "stackDepth" : 1,
-            "usingInches" : false,
-            "volumetricExtrusion" : false
-         },
-         "aux" : {
-            "compatibility" : 1,
-            "feedrate" : 50.000004,
-            "lineNumber" : 0,
-            "relativeExtrusion" : true,
-            "relativePositioning" : false,
-            "stackDepth" : 1,
-            "usingInches" : false,
-            "volumetricExtrusion" : false
-         },
-         "codeQueue" : {
-            "compatibility" : 1,
-            "feedrate" : 50.000004,
-            "lineNumber" : 0,
-            "relativeExtrusion" : true,
-            "relativePositioning" : false,
-            "stackDepth" : 1,
-            "usingInches" : false,
-            "volumetricExtrusion" : false
-         },
-         "daemon" : {
-            "compatibility" : 1,
-            "feedrate" : 50.000004,
-            "lineNumber" : 0,
-            "relativeExtrusion" : false,
-            "relativePositioning" : false,
-            "stackDepth" : 1,
-            "usingInches" : false,
-            "volumetricExtrusion" : false
-         },
-         "file" : {
-            "compatibility" : 1,
-            "feedrate" : 50.000004,
-            "lineNumber" : 0,
-            "relativeExtrusion" : true,
-            "relativePositioning" : false,
-            "stackDepth" : 1,
-            "usingInches" : false,
-            "volumetricExtrusion" : false
-         },
-         "http" : {
-            "compatibility" : 1,
-            "feedrate" : 50.000004,
-            "lineNumber" : 0,
-            "relativeExtrusion" : true,
-            "relativePositioning" : false,
-            "stackDepth" : 1,
-            "usingInches" : false,
-            "volumetricExtrusion" : false
-         },
-         "lcd" : {
-            "compatibility" : 1,
-            "feedrate" : 50.000004,
-            "lineNumber" : 0,
-            "relativeExtrusion" : true,
-            "relativePositioning" : false,
-            "stackDepth" : 1,
-            "usingInches" : false,
-            "volumetricExtrusion" : false
-         },
-         "spi" : {
-            "compatibility" : 1,
-            "feedrate" : 50.000004,
-            "lineNumber" : 0,
-            "relativeExtrusion" : true,
-            "relativePositioning" : false,
-            "stackDepth" : 1,
-            "usingInches" : false,
-            "volumetricExtrusion" : false
-         },
-         "telnet" : {
-            "compatibility" : 2,
-            "feedrate" : 50.000004,
-            "lineNumber" : 0,
-            "relativeExtrusion" : true,
-            "relativePositioning" : false,
-            "stackDepth" : 1,
-            "usingInches" : false,
-            "volumetricExtrusion" : false
-         },
-         "usb" : {
-            "compatibility" : 2,
-            "feedrate" : 50.000004,
-            "lineNumber" : 0,
-            "relativeExtrusion" : true,
-            "relativePositioning" : false,
-            "stackDepth" : 1,
-            "usingInches" : false,
-            "volumetricExtrusion" : false
+   "state" : {
+      "boards" : [
+         {
+            "bootloaderFileName" : null,
+            "canAddress" : 0,
+            "firmwareDate" : "2020-05-15b1",
+            "firmwareFileName" : "Duet3Firmware_MB6HC.bin",
+            "firmwareName" : "RepRapFirmware for Duet 3 MB6HC",
+            "firmwareVersion" : "3.1.0",
+            "iapFileNameSBC" : "Duet3_SBCiap_MB6HC.bin",
+            "iapFileNameSD" : "Duet3_SDiap_MB6HC.bin",
+            "maxHeaters" : 32,
+            "maxMotors" : 6,
+            "mcuTemp" : {
+               "current" : 36.6,
+               "max" : 34.5,
+               "min" : 34.1
+            },
+            "name" : "Duet 3 MB6HC",
+            "shortName" : "MB6HC",
+            "state" : "unknown",
+            "supports12864" : false,
+            "uniqueId" : "08DGM-9T66A-G63SJ-6J9F4-3SD6S-1U03B",
+            "v12" : {
+               "current" : 12.2,
+               "max" : 12.2,
+               "min" : 12.2
+            },
+            "vIn" : {
+               "current" : 25.3,
+               "max" : 25.5,
+               "min" : 25.4
+            }
          }
-      },
+      ],
       "directories" : {
-         "filaments" : "0:/filaments",
-         "gCodes" : "0:/gcodes",
-         "macros" : "0:/macros",
-         "menu" : "0:/menu",
-         "system" : "0:/sys",
-         "www" : "0:/www"
-      },
-      "electronics" : {
-         "expansionBoards" : [],
-         "firmware" : {
-            "date" : "2020-01-17b3",
-            "name" : "RepRapFirmware for Duet 3 MB6HC v0.6 or 1.0",
-            "version" : "3.01-beta1+1"
-         },
-         "mcuTemp" : {
-            "current" : 35.7,
-            "max" : 35.9,
-            "min" : 33.1
-         },
-         "name" : "Duet 3 MB6HC",
-         "processorID" : null,
-         "revision" : "0.6",
-         "shortName" : "MB6HC",
-         "type" : "duet3",
-         "vIn" : {
-            "current" : 25.3,
-            "max" : 25.5,
-            "min" : 25.2
-         },
-         "version" : "1.2.3.1"
+         "filaments" : "0:/filaments/",
+         "firmware" : "0:/sys/",
+         "gCodes" : "0:/gcodes/",
+         "macros" : "0:/macros/",
+         "menu" : "0:/menu/",
+         "scans" : "0:/scans/",
+         "system" : "0:/sys/",
+         "web" : "0:/www/"
       },
       "fans" : [
          {
+            "actualValue" : 0,
             "blip" : 0.1,
-            "frequency" : null,
-            "inverted" : false,
+            "frequency" : 0,
             "max" : 1,
-            "min" : 0,
+            "min" : 0.1,
             "name" : "PartCooling",
-            "pin" : null,
-            "rpm" : null,
+            "requestedValue" : 0,
+            "rpm" : -1,
             "thermostatic" : {
-               "control" : false,
                "heaters" : [],
-               "temperature" : null
-            },
-            "value" : 0
+               "highTemperature" : null,
+               "lowTemperature" : null
+            }
          },
          {
+            "actualValue" : 1,
             "blip" : 0.1,
-            "frequency" : null,
-            "inverted" : false,
+            "frequency" : 0,
             "max" : 1,
-            "min" : 0,
+            "min" : 0.1,
             "name" : "HotEnd",
-            "pin" : null,
-            "rpm" : null,
+            "requestedValue" : 1,
+            "rpm" : -1,
             "thermostatic" : {
-               "control" : true,
-               "heaters" : [],
-               "temperature" : null
-            },
-            "value" : 1
+               "heaters" : [
+                  1
+               ],
+               "highTemperature" : 45,
+               "lowTemperature" : 45
+            }
          },
          {
+            "actualValue" : 0.38,
             "blip" : 0.1,
-            "frequency" : null,
-            "inverted" : false,
+            "frequency" : 0,
             "max" : 1,
-            "min" : 0,
+            "min" : 0.1,
+            "name" : "PSU",
+            "requestedValue" : 0.38,
+            "rpm" : -1,
+            "thermostatic" : {
+               "heaters" : [],
+               "highTemperature" : null,
+               "lowTemperature" : null
+            }
+         },
+         null,
+         null,
+         null,
+         null,
+         null,
+         null,
+         null,
+         {
+            "actualValue" : 1,
+            "blip" : 0,
+            "frequency" : 0,
+            "max" : 1,
+            "min" : 0.1,
             "name" : "Bed LED",
-            "pin" : null,
-            "rpm" : null,
+            "requestedValue" : 1,
+            "rpm" : -1,
             "thermostatic" : {
-               "control" : false,
                "heaters" : [],
-               "temperature" : null
-            },
-            "value" : 0
+               "highTemperature" : null,
+               "lowTemperature" : null
+            }
          },
          {
-            "blip" : 0.1,
-            "frequency" : null,
-            "inverted" : false,
+            "actualValue" : 1,
+            "blip" : 0,
+            "frequency" : 0,
             "max" : 1,
-            "min" : 0,
+            "min" : 0.1,
             "name" : "Front LED",
-            "pin" : null,
-            "rpm" : null,
+            "requestedValue" : 1,
+            "rpm" : -1,
             "thermostatic" : {
-               "control" : false,
                "heaters" : [],
-               "temperature" : null
-            },
-            "value" : 0
+               "highTemperature" : null,
+               "lowTemperature" : null
+            }
          }
       ],
       "heat" : {
-         "beds" : [
-            {
-               "active" : [
-                  70
-               ],
-               "heaters" : [
-                  0
-               ],
-               "name" : null,
-               "standby" : [
-                  55
-               ]
-            }
+         "bedHeaters" : [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
          ],
-         "chambers" : [],
+         "chamberHeaters" : [
+            -1,
+            -1,
+            -1,
+            -1
+         ],
          "coldExtrudeTemperature" : 160,
          "coldRetractTemperature" : 90,
-         "extra" : [
-            {
-               "current" : 22.6,
-               "name" : "*Bed",
-               "sensor" : null,
-               "state" : null
-            },
-            {
-               "current" : 22.4,
-               "name" : "*HotEnd",
-               "sensor" : null,
-               "state" : null
-            },
-            {
-               "current" : 22.4,
-               "name" : "*Bed Check",
-               "sensor" : null,
-               "state" : null
-            },
-            {
-               "current" : 21.8,
-               "name" : "*Ambient",
-               "sensor" : null,
-               "state" : null
-            }
-         ],
          "heaters" : [
             {
-               "current" : 22.6,
-               "max" : 290,
+               "active" : 70,
+               "current" : 22.9,
+               "max" : 125,
+               "min" : -273.1,
                "model" : {
-                  "customPID" : false,
-                  "d" : 0,
-                  "deadTime" : null,
-                  "gain" : null,
-                  "i" : 0,
-                  "maxPwm" : null,
-                  "p" : 0,
-                  "standardVoltage" : null,
-                  "timeConstant" : null,
-                  "usePID" : true
+                  "deadTime" : 2.8,
+                  "enabled" : true,
+                  "gain" : 96.1,
+                  "inverted" : false,
+                  "maxPwm" : 1,
+                  "pid" : {
+                     "d" : 0.5,
+                     "i" : 0,
+                     "overridden" : false,
+                     "p" : 0.2,
+                     "used" : true
+                  },
+                  "standardVoltage" : 0,
+                  "timeConstant" : 89.3
                },
-               "name" : "Bed",
+               "monitors" : [
+                  {
+                     "action" : 0,
+                     "condition" : "tooHigh",
+                     "limit" : 125
+                  },
+                  {
+                     "action" : null,
+                     "condition" : "disabled",
+                     "limit" : null
+                  },
+                  {
+                     "action" : null,
+                     "condition" : "disabled",
+                     "limit" : null
+                  }
+               ],
+               "name" : null,
                "sensor" : 0,
-               "state" : 0
+               "standby" : 55,
+               "state" : "off"
             },
             {
-               "current" : 22.4,
-               "max" : 290,
+               "active" : 210,
+               "current" : 210.3,
+               "max" : 280,
+               "min" : -273.1,
                "model" : {
-                  "customPID" : false,
-                  "d" : 0,
-                  "deadTime" : null,
-                  "gain" : null,
-                  "i" : 0,
-                  "maxPwm" : null,
-                  "p" : 0,
-                  "standardVoltage" : null,
-                  "timeConstant" : null,
-                  "usePID" : true
+                  "deadTime" : 4.1,
+                  "enabled" : true,
+                  "gain" : 812.8,
+                  "inverted" : false,
+                  "maxPwm" : 1,
+                  "pid" : {
+                     "d" : 0.2,
+                     "i" : 0,
+                     "overridden" : false,
+                     "p" : 0.1,
+                     "used" : true
+                  },
+                  "standardVoltage" : 25.4,
+                  "timeConstant" : 306.6
                },
-               "name" : "HotEnd",
+               "monitors" : [
+                  {
+                     "action" : 0,
+                     "condition" : "tooHigh",
+                     "limit" : 280
+                  },
+                  {
+                     "action" : null,
+                     "condition" : "disabled",
+                     "limit" : null
+                  },
+                  {
+                     "action" : null,
+                     "condition" : "disabled",
+                     "limit" : null
+                  }
+               ],
+               "name" : null,
                "sensor" : 1,
-               "state" : 0
+               "standby" : 160,
+               "state" : "active"
             }
          ]
       },
-      "httpEndpoints" : [
+      "httpEndpoints" : [],
+      "inputs" : [
          {
-            "endpointType" : "GET",
-            "namespace" : "custom-http-endpoint",
-            "path" : "demo",
-            "unixSocket" : "/var/run/dsf/custom-http-endpoint/demo-GET.sock"
+            "axesRelative" : false,
+            "compatibility" : "RepRapFirmware",
+            "distanceUnit" : "mm",
+            "drivesRelative" : false,
+            "feedRate" : 50,
+            "inMacro" : false,
+            "lineNumber" : 0,
+            "name" : "HTTP",
+            "stackDepth" : 0,
+            "state" : "idle",
+            "volumetric" : false
+         },
+         {
+            "axesRelative" : false,
+            "compatibility" : "Marlin",
+            "distanceUnit" : "mm",
+            "drivesRelative" : false,
+            "feedRate" : 50,
+            "inMacro" : false,
+            "lineNumber" : 0,
+            "name" : "Telnet",
+            "stackDepth" : 0,
+            "state" : "idle",
+            "volumetric" : false
+         },
+         {
+            "axesRelative" : false,
+            "compatibility" : "RepRapFirmware",
+            "distanceUnit" : "mm",
+            "drivesRelative" : false,
+            "feedRate" : 150,
+            "inMacro" : false,
+            "lineNumber" : 818,
+            "name" : "File",
+            "stackDepth" : 0,
+            "state" : "executing",
+            "volumetric" : false
+         },
+         {
+            "axesRelative" : false,
+            "compatibility" : "Marlin",
+            "distanceUnit" : "mm",
+            "drivesRelative" : false,
+            "feedRate" : 50,
+            "inMacro" : false,
+            "lineNumber" : 0,
+            "name" : "USB",
+            "stackDepth" : 0,
+            "state" : "idle",
+            "volumetric" : false
+         },
+         {
+            "axesRelative" : false,
+            "compatibility" : "RepRapFirmware",
+            "distanceUnit" : "mm",
+            "drivesRelative" : false,
+            "feedRate" : 50,
+            "inMacro" : false,
+            "lineNumber" : 0,
+            "name" : "Aux",
+            "stackDepth" : 0,
+            "state" : "idle",
+            "volumetric" : false
+         },
+         {
+            "axesRelative" : false,
+            "compatibility" : "Default",
+            "distanceUnit" : "mm",
+            "drivesRelative" : true,
+            "feedRate" : 50,
+            "inMacro" : true,
+            "lineNumber" : 0,
+            "name" : "Trigger",
+            "stackDepth" : 1,
+            "state" : "idle",
+            "volumetric" : false
+         },
+         {
+            "axesRelative" : false,
+            "compatibility" : "RepRapFirmware",
+            "distanceUnit" : "mm",
+            "drivesRelative" : false,
+            "feedRate" : 50,
+            "inMacro" : false,
+            "lineNumber" : 16,
+            "name" : "Queue",
+            "stackDepth" : 0,
+            "state" : "idle",
+            "volumetric" : false
+         },
+         {
+            "axesRelative" : false,
+            "compatibility" : "RepRapFirmware",
+            "distanceUnit" : "mm",
+            "drivesRelative" : false,
+            "feedRate" : 50,
+            "inMacro" : false,
+            "lineNumber" : 0,
+            "name" : "LCD",
+            "stackDepth" : 0,
+            "state" : "idle",
+            "volumetric" : false
+         },
+         {
+            "axesRelative" : false,
+            "compatibility" : "RepRapFirmware",
+            "distanceUnit" : "mm",
+            "drivesRelative" : false,
+            "feedRate" : 50,
+            "inMacro" : false,
+            "lineNumber" : 0,
+            "name" : "SBC",
+            "stackDepth" : 0,
+            "state" : "idle",
+            "volumetric" : false
+         },
+         {
+            "axesRelative" : false,
+            "compatibility" : "RepRapFirmware",
+            "distanceUnit" : "mm",
+            "drivesRelative" : false,
+            "feedRate" : 50,
+            "inMacro" : false,
+            "lineNumber" : 0,
+            "name" : "Daemon",
+            "stackDepth" : 0,
+            "state" : "idle",
+            "volumetric" : false
+         },
+         {
+            "axesRelative" : false,
+            "compatibility" : "RepRapFirmware",
+            "distanceUnit" : "mm",
+            "drivesRelative" : false,
+            "feedRate" : 50,
+            "inMacro" : false,
+            "lineNumber" : 0,
+            "name" : "Aux2",
+            "stackDepth" : 0,
+            "state" : "idle",
+            "volumetric" : false
+         },
+         {
+            "axesRelative" : false,
+            "compatibility" : "RepRapFirmware",
+            "distanceUnit" : "mm",
+            "drivesRelative" : false,
+            "feedRate" : 50,
+            "inMacro" : false,
+            "lineNumber" : 0,
+            "name" : "Autopause",
+            "stackDepth" : 0,
+            "state" : "idle",
+            "volumetric" : false
          }
       ],
       "job" : {
-         "duration" : null,
-         "extrudedRaw" : [],
-         "file" : {
-            "filament" : [],
-            "fileName" : null,
-            "firstLayerHeight" : 0,
-            "generatedBy" : "",
-            "height" : 0,
-            "lastModified" : null,
-            "layerHeight" : 0,
-            "numLayers" : null,
-            "printTime" : 0,
-            "simulatedTime" : 0,
-            "size" : 0
+         "build" : {
+            "currentObject" : 0,
+            "m486Names" : false,
+            "m486Numbers" : false,
+            "objects" : [
+               {
+                  "cancelled" : false,
+                  "name" : "Process1",
+                  "x" : [
+                     9.2,
+                     96
+                  ],
+                  "y" : [
+                     10.8,
+                     67.5
+                  ]
+               }
+            ]
          },
-         "filePosition" : null,
+         "duration" : 128,
+         "file" : {
+            "filament" : [
+               1217.1
+            ],
+            "fileName" : "0:/gcodes//EarLoop.gcode",
+            "firstLayerHeight" : 0.25,
+            "generatedBy" : "Simplify3D(R) Version 4.1.2",
+            "height" : 2.05,
+            "lastModified" : "2020-05-13T21:50:42",
+            "layerHeight" : 0.2,
+            "numLayers" : 10,
+            "printTime" : 240,
+            "simulatedTime" : null,
+            "size" : 677465
+         },
+         "filePosition" : 21462,
+         "firstLayerDuration" : 37,
+         "lastDuration" : null,
          "lastFileAborted" : false,
          "lastFileCancelled" : false,
-         "lastFileName" : null,
+         "lastFileName" : "0:/gcodes//EarLoop.gcode",
          "lastFileSimulated" : false,
-         "layer" : null,
-         "layerTime" : null,
+         "layer" : 1,
+         "layerTime" : 128,
          "layers" : [],
          "timesLeft" : {
-            "filament" : null,
-            "file" : null,
+            "filament" : 1206,
+            "file" : 1122,
             "layer" : null
          },
-         "warmUpDuration" : null
+         "warmUpDuration" : 91
       },
-      "lasers" : [],
-      "messageBox" : {
-         "axisControls" : [],
-         "message" : null,
-         "mode" : null,
-         "seq" : 0,
-         "title" : null
+      "limits" : {
+         "axes" : 10,
+         "axesPlusExtruders" : 20,
+         "bedHeaters" : 12,
+         "boards" : 21,
+         "chamberHeaters" : 4,
+         "drivers" : 26,
+         "driversPerAxis" : 5,
+         "extruders" : 16,
+         "extrudersPerTool" : 8,
+         "fans" : 16,
+         "gpInPorts" : 16,
+         "gpOutPorts" : 32,
+         "heaters" : 32,
+         "heatersPerTool" : 8,
+         "monitorsPerHeater" : 3,
+         "restorePoints" : 6,
+         "sensors" : 56,
+         "spindles" : 2,
+         "tools" : 50,
+         "trackedObjects" : 30,
+         "triggers" : 32,
+         "volumes" : 1,
+         "workplaces" : 9,
+         "zProbeProgramBytes" : 8,
+         "zProbes" : 4
       },
       "messages" : [],
       "move" : {
          "axes" : [
             {
-               "drives" : [
-                  0
+               "acceleration" : 3600,
+               "babystep" : 0,
+               "current" : 1750,
+               "drivers" : [
+                  "0.0"
                ],
                "homed" : true,
+               "jerk" : 1600,
                "letter" : "X",
-               "machinePosition" : 250,
-               "max" : 460,
-               "maxEndstop" : 0,
+               "machinePosition" : 19.794,
+               "max" : 235,
                "maxProbed" : false,
-               "min" : 0,
-               "minEndstop" : 0,
+               "microstepping" : {
+                  "interpolated" : true,
+                  "value" : 32
+               },
+               "min" : -235,
                "minProbed" : false,
-               "visible" : true
+               "speed" : 16000,
+               "stepsPerMm" : 160,
+               "userPosition" : 27.246,
+               "visible" : true,
+               "workplaceOffsets" : [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+               ]
             },
             {
-               "drives" : [
-                  1
+               "acceleration" : 3600,
+               "babystep" : 0,
+               "current" : 1750,
+               "drivers" : [
+                  "0.1"
                ],
                "homed" : true,
+               "jerk" : 1600,
                "letter" : "Y",
-               "machinePosition" : 100,
-               "max" : 450,
-               "maxEndstop" : 1,
+               "machinePosition" : 16.673,
+               "max" : 235,
                "maxProbed" : false,
-               "min" : 0,
-               "minEndstop" : 1,
-               "minProbed" : false,
-               "visible" : true
-            },
-            {
-               "drives" : [
-                  2
-               ],
-               "homed" : true,
-               "letter" : "Z",
-               "machinePosition" : 5,
-               "max" : 465,
-               "maxEndstop" : 2,
-               "maxProbed" : false,
-               "min" : 0,
-               "minEndstop" : 2,
-               "minProbed" : false,
-               "visible" : true
-            }
-         ],
-         "babystepZ" : 0,
-         "compensation" : "Mesh",
-         "currentMove" : {
-            "requestedSpeed" : 0,
-            "topSpeed" : 0
-         },
-         "currentWorkplace" : 0,
-         "drives" : [
-            {
-               "acceleration" : 3600,
-               "current" : 1750,
-               "maxSpeed" : 266.67,
                "microstepping" : {
                   "interpolated" : true,
-                  "value" : 16
+                  "value" : 32
                },
-               "minSpeed" : 10,
-               "position" : 250
-            },
-            {
-               "acceleration" : 3600,
-               "current" : 1750,
-               "maxSpeed" : 266.67,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 10,
-               "position" : 100
+               "min" : -235,
+               "minProbed" : false,
+               "speed" : 16000,
+               "stepsPerMm" : 160,
+               "userPosition" : 12.308,
+               "visible" : true,
+               "workplaceOffsets" : [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+               ]
             },
             {
                "acceleration" : 150,
+               "babystep" : 0,
                "current" : 1750,
-               "maxSpeed" : 20,
+               "drivers" : [
+                  "0.3",
+                  "0.4",
+                  "0.5"
+               ],
+               "homed" : true,
+               "jerk" : 1000,
+               "letter" : "Z",
+               "machinePosition" : 0.25,
+               "max" : 420,
+               "maxProbed" : false,
                "microstepping" : {
                   "interpolated" : true,
-                  "value" : 16
+                  "value" : 32
                },
-               "minSpeed" : 10,
-               "position" : 5
-            },
-            {
-               "acceleration" : 500,
-               "current" : 0,
-               "maxSpeed" : 100,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 15,
-               "position" : 0
-            },
-            {
-               "acceleration" : 500,
-               "current" : 0,
-               "maxSpeed" : 100,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 15,
-               "position" : null
-            },
-            {
-               "acceleration" : 500,
-               "current" : 0,
-               "maxSpeed" : 100,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 15,
-               "position" : null
-            },
-            {
-               "acceleration" : 500,
-               "current" : 0,
-               "maxSpeed" : 100,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 15,
-               "position" : null
-            },
-            {
-               "acceleration" : 500,
-               "current" : 0,
-               "maxSpeed" : 100,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 15,
-               "position" : null
-            },
-            {
-               "acceleration" : 500,
-               "current" : 0,
-               "maxSpeed" : 100,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 15,
-               "position" : null
-            },
-            {
-               "acceleration" : 500,
-               "current" : 0,
-               "maxSpeed" : 100,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 15,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 250,
-               "current" : 0,
-               "maxSpeed" : 20,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 2,
-               "position" : null
-            },
-            {
-               "acceleration" : 6000,
-               "current" : 1500,
-               "maxSpeed" : 100,
-               "microstepping" : {
-                  "interpolated" : true,
-                  "value" : 16
-               },
-               "minSpeed" : 10,
-               "position" : null
+               "min" : 0,
+               "minProbed" : false,
+               "speed" : 2400,
+               "stepsPerMm" : 1600,
+               "userPosition" : 0.25,
+               "visible" : true,
+               "workplaceOffsets" : [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+               ]
             }
          ],
+         "calibration" : {
+            "final" : {
+               "deviation" : 0,
+               "mean" : 0
+            },
+            "initial" : {
+               "deviation" : 0,
+               "mean" : 0
+            },
+            "numFactors" : 0
+         },
+         "compensation" : {
+            "fadeHeight" : null,
+            "file" : null,
+            "meshDeviation" : null,
+            "probeGrid" : {
+               "radius" : -1,
+               "xMax" : 235,
+               "xMin" : -235,
+               "xSpacing" : 23.5,
+               "yMax" : 235,
+               "yMin" : -235,
+               "ySpacing" : 23.5
+            },
+            "skew" : {
+               "tanXY" : 0,
+               "tanXZ" : 0,
+               "tanYZ" : 0
+            },
+            "type" : "none"
+         },
+         "currentMove" : {
+            "acceleration" : 2564.8,
+            "deceleration" : 2564.8,
+            "laserPwm" : null,
+            "requestedSpeed" : 150,
+            "topSpeed" : 118
+         },
+         "daa" : {
+            "enabled" : false,
+            "minimumAcceleration" : 10,
+            "period" : 0
+         },
          "extruders" : [
             {
-               "drives" : [
-                  3
-               ],
+               "acceleration" : 6000,
+               "current" : 1000,
+               "driver" : "0.2",
                "factor" : 1,
+               "filament" : "",
+               "jerk" : 1600,
+               "microstepping" : {
+                  "interpolated" : true,
+                  "value" : 32
+               },
                "nonlinear" : {
                   "a" : 0,
                   "b" : 0,
-                  "temperature" : 0,
                   "upperLimit" : 0.2
-               }
+               },
+               "position" : 85.5,
+               "pressureAdvance" : 0,
+               "rawPosition" : 36,
+               "speed" : 6000,
+               "stepsPerMm" : 5400
             }
          ],
-         "geometry" : {
-            "anchors" : [
-               0,
-               0,
-               0,
-               0,
-               0,
-               0,
-               0,
-               0,
-               0,
-               0
-            ],
-            "angleCorrections" : [
-               0,
-               0,
-               0
-            ],
-            "diagonals" : [
-               0,
-               0,
-               0
-            ],
-            "endstopAdjustments" : [
-               0,
-               0,
-               0
-            ],
-            "homedHeight" : 0,
-            "printRadius" : 0,
-            "radius" : 0,
-            "tilt" : [
-               0,
-               0
-            ],
-            "type" : "unknown"
-         },
-         "heightmapFile" : null,
          "idle" : {
             "factor" : 0.5,
             "timeout" : 5
          },
-         "probeGrid" : {
-            "radius" : 0,
-            "spacing" : 0,
-            "xMax" : 0,
-            "xMin" : 0,
-            "xSpacing" : 0,
-            "yMax" : 0,
-            "yMin" : 0,
-            "ySpacing" : 0
+         "kinematics" : {
+            "forwardMatrix" : [
+               [
+                  0.5,
+                  0.5,
+                  0
+               ],
+               [
+                  0.5,
+                  -0.5,
+                  0
+               ],
+               [
+                  0,
+                  0,
+                  1
+               ]
+            ],
+            "inverseMatrix" : [
+               [
+                  0.5,
+                  0.5,
+                  0
+               ],
+               [
+                  0.5,
+                  -0.5,
+                  0
+               ],
+               [
+                  0,
+                  0,
+                  1
+               ]
+            ],
+            "name" : "coreXY",
+            "tiltCorrection" : {
+               "correctionFactor" : 1,
+               "lastCorrections" : [
+                  0,
+                  0,
+                  0
+               ],
+               "maxCorrection" : 5,
+               "screwPitch" : 0.5,
+               "screwX" : [
+                  -260,
+                  2,
+                  263
+               ],
+               "screwY" : [
+                  -222,
+                  260,
+                  -222
+               ]
+            }
          },
+         "printingAcceleration" : 3600,
          "speedFactor" : 1,
-         "workplaceCoordinates" : []
+         "travelAcceleration" : 3600,
+         "virtualEPos" : 5.4425,
+         "workspaceNumber" : 1
       },
       "network" : {
-         "hostname" : "duet",
+         "hostname" : "duet3j",
          "interfaces" : [
             {
                "activeProtocols" : [],
@@ -692,225 +739,260 @@ installation as of 2020-01-19.
                "configuredIP" : "192.168.147.59",
                "firmwareVersion" : null,
                "gateway" : "192.168.147.1",
-               "macAddress" : "00044BE620D2",
+               "mac" : "00:04:4B:E6:A0:ED",
                "numReconnects" : null,
                "signal" : null,
                "speed" : null,
                "subnet" : "255.255.255.0",
                "type" : "lan"
+            },
+            {
+               "activeProtocols" : [],
+               "actualIP" : "172.18.0.50",
+               "configuredIP" : "172.18.0.50",
+               "firmwareVersion" : null,
+               "gateway" : null,
+               "mac" : "BE:42:8D:2F:B1:CD",
+               "numReconnects" : null,
+               "signal" : null,
+               "speed" : null,
+               "subnet" : "255.255.0.0",
+               "type" : "lan"
             }
          ],
-         "name" : "duet3j",
-         "password" : "reprap"
+         "name" : "duet3j"
       },
       "scanner" : {
          "progress" : 0,
          "status" : "D"
       },
       "sensors" : {
-         "endstops" : [
+         "analog" : [
             {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
+               "lastReading" : 22.9,
+               "name" : "Bed",
+               "type" : "thermistor"
             },
             {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
+               "lastReading" : 210.3,
+               "name" : "HotEnd",
+               "type" : "thermistor"
             },
             {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
+               "lastReading" : 23.3,
+               "name" : "Bed Check",
+               "type" : "thermistor"
             },
             {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
-            },
-            {
-               "action" : 0,
-               "probe" : null,
-               "triggered" : false,
-               "type" : 0
+               "lastReading" : 22.6,
+               "name" : "Ambient",
+               "type" : "thermistor"
             }
          ],
+         "endstops" : [
+            {
+               "probeNumber" : null,
+               "triggered" : false,
+               "type" : "inputPin"
+            },
+            {
+               "probeNumber" : null,
+               "triggered" : false,
+               "type" : "inputPin"
+            },
+            {
+               "probeNumber" : null,
+               "triggered" : false,
+               "type" : "zProbeAsEndstop"
+            }
+         ],
+         "filamentMonitors" : [],
+         "gpIn" : [],
          "probes" : [
             {
-               "disablesBed" : false,
-               "diveHeight" : 0,
-               "filtered" : true,
-               "inverted" : false,
-               "maxProbeCount" : 1,
+               "calibrationTemperature" : 25,
+               "deployedByUser" : false,
+               "disablesHeaters" : false,
+               "diveHeight" : 5,
+               "maxProbeCount" : 4,
                "offsets" : [
                   0,
                   0
                ],
-               "persistent" : false,
-               "recoveryTime" : 0,
-               "secondaryValues" : [],
-               "speed" : 2,
-               "threshold" : 560,
-               "tolerance" : 0.03,
+               "recoveryTime" : 1,
+               "speed" : 26.7,
+               "temperatureCoefficient" : 0,
+               "threshold" : 590,
+               "tolerance" : 0.025,
                "travelSpeed" : 100,
-               "triggerHeight" : 0,
+               "triggerHeight" : -0.1,
                "type" : 1,
-               "value" : 544
+               "value" : [
+                  542
+               ]
             }
          ]
       },
-      "spindles" : [],
-      "state" : {
-         "atxPower" : true,
-         "beep" : {
-            "duration" : 0,
-            "frequency" : 0
-         },
-         "currentTool" : -1,
-         "displayMessage" : "",
-         "logFile" : null,
-         "mode" : "FFF",
-         "status" : "idle"
-      },
-      "storages" : [
+      "spindles" : [
          {
-            "capacity" : 256055967744,
-            "free" : 220967571456,
-            "mounted" : true,
-            "openFiles" : null,
-            "path" : "/",
-            "speed" : null
+            "active" : 0,
+            "current" : 0,
+            "frequency" : 0,
+            "max" : 10000,
+            "min" : 0,
+            "tool" : -1
          },
          {
-            "capacity" : 955097088,
-            "free" : 410333184,
-            "mounted" : true,
-            "openFiles" : null,
-            "path" : "/mnt/mmcblk0p1",
-            "speed" : null
-         },
-         {
-            "capacity" : 955097088,
-            "free" : 410333184,
-            "mounted" : true,
-            "openFiles" : null,
-            "path" : "/boot",
-            "speed" : null
+            "active" : 0,
+            "current" : 0,
+            "frequency" : 0,
+            "max" : 10000,
+            "min" : 0,
+            "tool" : -1
          }
       ],
+      "state" : {
+         "atxPower" : true,
+         "beep" : null,
+         "currentTool" : 0,
+         "displayMessage" : "Begin printing",
+         "dsfVersion" : "3.1.1",
+         "gpOut" : [],
+         "laserPwm" : null,
+         "logFile" : "",
+         "machineMode" : "FFF",
+         "messageBox" : null,
+         "nextTool" : 0,
+         "powerFailScript" : "",
+         "previousTool" : -1,
+         "restorePoints" : [
+            {
+               "coords" : [
+                  0,
+                  0,
+                  0
+               ],
+               "extruderPos" : 0,
+               "feedRate" : 50,
+               "ioBits" : 0,
+               "laserPwm" : null,
+               "spindleSpeeds" : [
+                  0,
+                  0
+               ],
+               "toolNumber" : -1
+            },
+            {
+               "coords" : [
+                  0,
+                  0,
+                  0
+               ],
+               "extruderPos" : 0,
+               "feedRate" : 50,
+               "ioBits" : 0,
+               "laserPwm" : null,
+               "spindleSpeeds" : [
+                  0,
+                  0
+               ],
+               "toolNumber" : -1
+            },
+            {
+               "coords" : [
+                  -235,
+                  -235,
+                  5
+               ],
+               "extruderPos" : 0,
+               "feedRate" : 50,
+               "ioBits" : 0,
+               "laserPwm" : null,
+               "spindleSpeeds" : [
+                  0,
+                  0
+               ],
+               "toolNumber" : -1
+            },
+            {
+               "coords" : [
+                  0,
+                  0,
+                  0
+               ],
+               "extruderPos" : 0,
+               "feedRate" : 50,
+               "ioBits" : 0,
+               "laserPwm" : null,
+               "spindleSpeeds" : [
+                  0,
+                  0
+               ],
+               "toolNumber" : -1
+            },
+            {
+               "coords" : [
+                  0,
+                  0,
+                  0
+               ],
+               "extruderPos" : 0,
+               "feedRate" : 50,
+               "ioBits" : 0,
+               "laserPwm" : null,
+               "spindleSpeeds" : [
+                  0,
+                  0
+               ],
+               "toolNumber" : -1
+            },
+            {
+               "coords" : [
+                  0,
+                  0,
+                  0
+               ],
+               "extruderPos" : 0,
+               "feedRate" : 50,
+               "ioBits" : 0,
+               "laserPwm" : null,
+               "spindleSpeeds" : [
+                  0,
+                  0
+               ],
+               "toolNumber" : -1
+            }
+         ],
+         "status" : "processing",
+         "time" : null,
+         "upTime" : 352
+      },
       "tools" : [
          {
             "active" : [
-               225
+               210
             ],
-            "axes" : [],
+            "axes" : [
+               [
+                  0
+               ],
+               [
+                  1
+               ]
+            ],
             "extruders" : [
                0
             ],
             "fans" : [
                0
             ],
-            "filament" : null,
             "filamentExtruder" : 0,
             "heaters" : [
                1
             ],
-            "mix" : [],
+            "mix" : [
+               1
+            ],
             "name" : "HotEnd",
             "number" : 0,
             "offsets" : [
@@ -919,14 +1001,63 @@ installation as of 2020-01-19.
                0
             ],
             "offsetsProbed" : 0,
-            "spindle" : -1,
+            "retraction" : {
+               "extraRestart" : 0,
+               "length" : 2,
+               "speed" : 16.7,
+               "unretractSpeed" : 16.7,
+               "zHop" : 0
+            },
             "standby" : [
                160
-            ]
+            ],
+            "state" : "active"
          }
       ],
-      "userSessions" : [],
-      "userVariables" : []
+      "userSessions" : [
+         {
+            "accessLevel" : "readWrite",
+            "id" : 1,
+            "origin" : "console",
+            "originId" : 8631,
+            "sessionType" : "local"
+         },
+         {
+            "accessLevel" : "readWrite",
+            "id" : 2,
+            "origin" : "::ffff:192.168.147.245",
+            "originId" : 47088,
+            "sessionType" : "http"
+         },
+         {
+            "accessLevel" : "readWrite",
+            "id" : 3,
+            "origin" : "::ffff:192.168.147.245",
+            "originId" : 47094,
+            "sessionType" : "http"
+         }
+      ],
+      "userVariables" : [],
+      "volumes" : [
+         {
+            "capacity" : 224057622528,
+            "freeSpace" : 205563469824,
+            "mounted" : true,
+            "name" : null,
+            "openFiles" : null,
+            "path" : "/",
+            "speed" : null
+         },
+         {
+            "capacity" : 62577782784,
+            "freeSpace" : 59116347392,
+            "mounted" : true,
+            "name" : null,
+            "openFiles" : null,
+            "path" : "/boot",
+            "speed" : null
+         }
+      ]
    },
    "success" : true
 }

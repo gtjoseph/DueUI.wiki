@@ -1,10 +1,25 @@
 ## Please read these notes carefully!
 
 ## 3.2.0
-There are no changes necessary to upgrade to 3.2.0 from 3.0.2.
+
+Historically, the way to get status information from a Duet board has been
+to use the `rr_status` CGI call with various "types" to retrieve a JSON
+document.  RRF 3 and the Duet Software Framework (DSF) however, introduced
+the concept of a "machine model" which is a complete picture of the state
+of the printer.
+
+The advantage of the model is that it's the _same_ model whether you
+get it directly from the Duet board with the new `rr_model` CGI call
+or from the DSF with `/machine/status` REST call.   The downside is that
+it's not compatible with the responses retrieved with `rr_status`
+so if you used Standalone mode in previous versions of DueUI, the variable
+references you have in your dueui_config.json file will no longer work.
+
+To change your variable names, refer to the complete model example in
+[[State RRF 3.1 Standalone]]
+
 
 ## 3.0.2
-
 
 ### Changes
 

@@ -1,3 +1,6 @@
+This is a sample state object from a Duet3 with RRF 3.1
+installation as of 2020-11-23.
+
 ```json
 {
    "state" : {
@@ -622,7 +625,7 @@
          "workspaceNumber" : 1
       },
       "network" : {
-         "hostname" : "duet3f5int",
+         "hostname" : "duet3",
          "interfaces" : [
             {
                "actualIP" : "192.168.147.203",
@@ -632,7 +635,7 @@
                "subnet" : "255.255.255.0"
             }
          ],
-         "name" : "duet3.f5.int"
+         "name" : "duet3"
       },
       "scanner" : null,
       "sensors" : {
