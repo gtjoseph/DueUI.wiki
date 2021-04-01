@@ -10,23 +10,22 @@ can contain not only layout settings but actual code as well.
 
 New in DueUI 3.2.0 is the ability to specify DueUI settings
 like the Duet hostname, password, theme, etc. in the dueui_config.json
-file.  It's contained in a class named DueUISettings and looks
+file.  It's contained in an object named DueUISettings and looks
 like the following:
 
 ```javascript
-class DueUISettings {
-	backend_type = "STANDALONE";
-	duet_debug_polling_enabled = 0;
-	duet_host = "192.168.0.200";
-	duet_password = "reprap";
-	duet_poll_interval_1 = 500;
-	duet_poll_interval_2 = 0;
-	duet_poll_interval_3 = 3000;
-	duet_polling_enabled = 1;
-	dueui_settings_dont_send_gcode = 0;
-	dueui_test_mode = 0;
-	theme = "Darkly";
-}
+
+configFileSettings = {
+	duet_debug_polling_enabled: 0,
+	duet_host: "<your_duet_or_DSF_address>",
+	duet_password: "reprap",
+	duet_poll_interval_1: 500,
+	duet_debug_polling_enabled: 0,
+	dueui_settings_dont_send_gcode: 0,
+	dueui_test_mode: 0,
+	duet_polling_enabled: 0,
+	theme_name: "Darkly"
+};
 
 class DueUIConfig {
  ...
@@ -34,8 +33,7 @@ class DueUIConfig {
 ```
 
 You don't need to specify all of the settings, just the ones you want
-changed from the defaults.
-
+changed from the defaults. See the [[Settings]] page for more info on these settings.
 
 
 ### Functions, Templates, and Constants
