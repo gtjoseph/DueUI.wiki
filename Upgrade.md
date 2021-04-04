@@ -1,5 +1,10 @@
 ## Please read these notes carefully!
 
+## 3.2.5
+
+- If you stored your DueUI settings in your dueui_config.json file, the syntax has changed slightly.  Instead of declaring the settings as a class `class DueUISettings {`, they're now declared as an object:  `configFileSettings = {`. See the new default config for exact syntax.  Other than this change, a configuration that worked in the previous version should still work as long as it was compatible with RRF 3.1
+- I'm no longer going to host a DueUI installation at dueui.org.  It's just too much trouble to maintain.
+
 ## 3.2.0
 
 Historically, the way to get status information from a Duet board has been

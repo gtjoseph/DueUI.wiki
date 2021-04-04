@@ -11,6 +11,7 @@ MJPEG stream from "ustreamer".
 	"id": "video_html",
 	"type": "image",
 	"src": "http://duet3:8080/stream",
+	"alt": "Text to display if the stream can't be played",
 	"style": {
 		"width": "640px",
 		"height": "420px",
@@ -33,6 +34,7 @@ Your streaming server won't like it. :)
 	"type": "image",
  	"src": "http://mywebcam/image/jpeg.cgi",
 	"refresh_seconds": 5,
+	"alt": "Text to display if the stream can't be played",
 	"style": {
 		"width": "640px",
 		"height": "420px",

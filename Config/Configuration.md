@@ -24,6 +24,7 @@ configFileSettings = {
 	dueui_settings_dont_send_gcode: 0,
 	dueui_test_mode: 0,
 	duet_polling_enabled: 0,
+	hide_settings: 0,
 	theme_name: "Darkly"
 };
 
@@ -254,11 +255,7 @@ will fail.
 
 ### Sample Configs
 
-There are two samples config files, one for use in a DSF environment,
-and one for Standalone.
-
-[[Sample Config for DSF]]
-[[Sample Config for Standalone]]
+[[dueui_config_default]]
 
 ### Problems
 
