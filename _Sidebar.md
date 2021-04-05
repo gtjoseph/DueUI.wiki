@@ -4,6 +4,10 @@
 
 ### [[Upgrade Notes!|Upgrade]]
 
+### [[Installation|Installation]]
+
+### [[Settings|Settings]]
+
 ### [[Home]]
 ### Printer State
 * [[Overview|Printer State]]
