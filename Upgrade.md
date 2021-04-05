@@ -2,15 +2,9 @@
 
 ## 3.2.5
 
-- WARNING: If you currently have DueUI installed, you *MUST* remove all traces of the old release before installing this release as some file names have changed.  Since you can't remove files in the `/www` directory from DWC, you have to remove your SD card and attach it to a host desktop.  Once you've done that, remove the following files...
-    - /www/dueui.html*
-    - /www/css/dueui*
-    - /www/css/bootstrap*
-    - /www/fonts/MaterialIcons-Regular*
-    - /www/js/dueui*
-Most of the files will have a `.gz` suffix but don't remove any files other than the ones that match the above patterns.  Once you've done that, place the SD card back in your Duet and reset it.  When you can get back into the DWC, upload the DueUI zip file using File Management, System, Upload System Files. When that's finished, navigate to `http://<your_duet/dueui.html` and you should be good to go.
-
+- This was true for the DueUI 3.2.0 release but I'm going to reiterate...You *MUST* be running a Duet board or Duet Software Framework installation at release 3.1.0 or higher.  There were simply too many object model differences between DSF and Standalone installations and I couldn't keep up with them.
 - If you stored your DueUI settings in your dueui_config.json file, the syntax has changed slightly.  Instead of declaring the settings as a class `class DueUISettings {`, they're now declared as an object:  `configFileSettings = {`. See the new default config for exact syntax.  Other than this change, a configuration that worked in the previous version should still work as long as it was compatible with RRF 3.1
+- The `theme` setting has been replaced by `theme_name` and `theme_path`.  If you want to use one of the standard themes, you can just specify its name in `theme_name` and don't specify `theme_path`.  For instance `theme_path: "Darkly"`.  If you want to use an external bootstrap theme, you can provide the full URL to the css file in `theme_path`.
 - I'm no longer going to host a DueUI installation at dueui.org.  It's just too much trouble to maintain.
 
 ## 3.2.0
