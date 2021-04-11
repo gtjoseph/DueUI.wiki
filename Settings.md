@@ -11,13 +11,13 @@ the DuetSoftwareFramework (DSF).
 |Duet or DSF hostname or IP address|duet_host|||
 |Duet Password|duet_password|"reprap"|
 |DueUI config file URL|dueui_config_url||The URL of your dueui_config.json file.|
-|Status poll interval|duet_poll_interval_1|1000|Interval at which the Duet's model is polled|
+|Status poll interval|duet_poll_interval_1|1000|Interval at which the Duet's model is polled (Not used with DSF)|
 |Theme|theme_name|Cerulean|
 |Debug Polling|duet_debug_polling_enabled|0 (off)|If set, you can use the browser's console to view the poll results in real time.  Not recommended.|
 |Simulate GCode|dueui_settings_dont_send_gcode|0 (off)|If set, GCode commands will not be set to the Duet.|
 |Test Mode|dueui_test_mode|0 (off)|If set, allows you to design and do limited testing of your layout without being connected to a Duet or SBC|
 |Polling|duet_polling_enabled|0 (off)|Set for normal operation|
-|Hide Settings Panel|hide_settings|0 (no)|If you've defined your settings in the confuration JSON file and don't want anyone to be able to change them locally, set this to `1` and the Settings panel will no longer appear in the main menubar.|
+|Hide Settings Panel|hide_settings|0 (no)|If you've defined your settings in the confuration JSON file and don't want anyone to be able to change them locally, set this to `1` and the Settings panel will no longer appear in the main menubar.  This setting doesn't appear on the settings panel itself.|
 
 
 ### There are 3 ways you can set the settings:
@@ -28,13 +28,10 @@ When you access DueUI for the first time, you'll be presented with
 a Settings panel that looks like the following:
 [[img/Screenshot_Settings.png]]
 
-As each setting is changed, the value is saved in the browser's "session" storage.  As long
-as you keep the tab open, the settings will survive across tab reloads.  If you want to save
-the settings more permanently, click the "Save Settings" button.  This will save the settings
-in the browsers "local" storage and will survive bwoser restarts.  To delete the settings and
-start over, use your browser's "delete cookie" functionality.
+When an setting is changed, you'll notice the "Save" button change color reminding you to
+save the new settings.  Once saved, you should refresh the tab to make sure the new settings are applied cleanly.
 
-If you've installed DueUI directly on a few Duet boards or on a Duet Software Framework SBC, you probably don't need to read further.  If you need to customize how your settings are found and applied, read on.
+If you've installed DueUI directly on just a few Duet boards or on a Duet Software Framework SBC, you probably don't need to read further.  If you need to customize how your settings are found and applied, read on.
 
 #### From Query Parameters
 
@@ -55,16 +52,15 @@ Here's the format for the settings:
 
 ```js
 configFileSettings = {
-	duet_debug_polling_enabled: 0,
 	duet_host: "<your_duet_or_DSF_address>",
 	duet_password: "reprap",
 	duet_poll_interval_1: 500,
 	duet_debug_polling_enabled: 0,
 	dueui_settings_dont_send_gcode: 0,
 	dueui_test_mode: 0,
-	duet_polling_enabled: 0,
+	duet_polling_enabled: 1,
 	hide_settings: 0,
-	theme_name: "Darkly"
+	theme_name: "Darkly",
 };
 
 ```
@@ -114,12 +110,14 @@ It's a little complicated but if you're simply installing DueUI directly on a Du
 
 ### Settings Precedence
 
-With 5 sources of settings, the order in which they're loaded becomes important so here's the order in which they're applied.
+With 4 sources of settings, the order in which they're loaded becomes important so here's the order in which they're applied.
 1. DueUI default settings
-2. Settings from the configuration JSON file (assuming one was found using teh above process AND it contains a `configFileSettings` object)
-3. Settings from the browser's local storage (permanent)
-4. Settings from the browser's session storage (per tab)
-5. Settings specified in the URL query parameters
+2. Settings from the configuration JSON file (assuming one was found using the above process AND it contains a `configFileSettings` object)
+3. Settings from the browser's local storage
+4. Settings specified in the URL query parameters
 
 For any individual settings, the last one found wins.  So anything set in the URL query parameters will override all the others.
 
+### Custom Settings
+
+If your config.json file is derived from dueui_settings_default.json, you'll have noticed that the speed and endstop sense dropdowns on the Movement panel save their values.  If you look at the config for one of the dropdowns you'll see `{"type": "setting", "setting": "jog_x_speed", "fire_on_startup": true}`.  This causes the value to be saved temporarily in the "jog_x_speed" variable.  Changing any of those values will also highlight the "save" button in the menu bar to remind you to save the new values.

@@ -12,7 +12,7 @@
     - There are no longer separate downloads and default configuration files for DSF vs Standalone installations.  The same zip download and default configuration will work for both types of installations.
     - You no longer have to choose between DSF and Standalone installation types in Settings.  It's autodetected.
     - There is now only one poll interval setting when operating in a Standalone installation.  With recent changes made to RRF, the other poll intervals are no longer needed.
-    - Settings changes are now automatically saved to the browser's tab-specific     "sessionStorage".  This allows you to reload the tab while preserving any settings changes you've made.  The changes are discarded when you close the tab.  If you want to save them across browser restarts or or tab closures, click the "Save" button as you did previously.
+    - There's a new "Save" button in the menu bar that allows you to save settings like the jog speeds and endstop sense values without having to change to the Settings panel.  The button will change color when any of the aforementioned settings are changed to remind you to save them.
     - The underlying JavaScript and CSS files have been reorganized to make loading from standalone devices less resource intensive.  I was noticing that sometimes the pages weren't rendering and realized that the Duet had too many connections open to service the requests.
     - An "alt" property was added to the `image` widget to allow setting alternate text to be displayed if the image or stream can't be loaded.
     

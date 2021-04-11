@@ -16,7 +16,6 @@ like the following:
 ```javascript
 
 configFileSettings = {
-	duet_debug_polling_enabled: 0,
 	duet_host: "<your_duet_or_DSF_address>",
 	duet_password: "reprap",
 	duet_poll_interval_1: 500,
