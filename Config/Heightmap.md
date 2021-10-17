@@ -28,10 +28,23 @@ and zero points are configurable but have the defaults shown.
 	"zero_point_char": "&radic;",
 	
 	/*
-	 * This is the style to apply to each of the grid points.
+	 * These are the styles to apply to each of
+	 * the parts of the heightmap.
 	 */
 	"point_style": {
 		"height": "1em", "width": "2.5ch", "font-size": "13px"
+	},
+	"xaxis_style": {
+		"font-size": "20px"
+	},
+	"yaxis_style": {
+		"font-size": "20px"
+	},
+	"scale_style": {
+		"font-size": "20px"
+	},
+	"summary_style": {
+		"font-size": "16px"
 	},
 	
 	/*

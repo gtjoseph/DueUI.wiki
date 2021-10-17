@@ -1,4 +1,4 @@
-# Welcome to DueUI 3.2.5
+# Welcome to DueUI 3.3.1
 
 This is a lightweight user interface for the Duet family of 3D printing
 electronics.  For more information on the Duet products, visit
